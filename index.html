@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Iron Library">
+
+<title>Iron Library | مربی هوشمند بدنسازی</title>
+<style>
+:root{--bg:#111318;--panel:#1c2028;--panel2:#252b35;--line:#343b46;--text:#edf0f4;--muted:#9aa3af;--accent:#a3e635;--accent2:#c3f56a;--danger:#ff6b6b;--radius:18px}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazirmatn","Vazir",Tahoma,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{width:min(100%,760px);margin:auto;padding:18px 16px calc(96px + env(safe-area-inset-bottom))}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin:4px 0 20px;gap:8px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:var(--accent);color:#111318;display:grid;place-items:center;font-size:21px;font-weight:900}
+.brand h1{font-size:17px;margin:0;letter-spacing:.5px}.brand p{font-size:11px;color:var(--muted);margin:2px 0 0}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:11px;background:none;white-space:nowrap}
+.hero{margin-bottom:18px}.eyebrow{color:var(--accent);font-size:12px;font-weight:700}.hero h2{font-size:24px;line-height:1.5;margin:6px 0}.hero p{color:var(--muted);font-size:13px;line-height:1.9;margin:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.section-head h3{margin:0;font-size:15px}
+.btn{border:0;border-radius:13px;padding:12px 16px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
+.btn-primary{background:var(--accent);color:#111318}.btn-primary:active{background:var(--accent2);transform:scale(.99)}
+.btn-secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-danger{background:#3b2227;color:#ff9a9a;border:1px solid #63333b}
+.btn-block{width:100%}.btn-small{padding:8px 11px;font-size:11px;border-radius:10px}
+.btn[disabled]{opacity:.5}
+.empty{text-align:center;padding:22px 12px}.empty-icon{width:66px;height:66px;border-radius:22px;background:#293322;color:var(--accent);display:grid;place-items:center;font-size:30px;margin:0 auto 13px}.empty h3{margin:0 0 6px;font-size:16px}.empty p{color:var(--muted);font-size:12px;line-height:1.8;margin:0 auto 17px;max-width:290px}
+.profile-list{display:grid;gap:10px}.profile-card{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:13px;display:flex;align-items:center;gap:12px}
+.avatar{width:49px;height:49px;border-radius:16px;background:#384331;color:var(--accent);display:grid;place-items:center;font-size:20px;font-weight:800;flex-shrink:0}
+.profile-info{min-width:0;flex:1}.profile-info strong{display:block;font-size:14px}.profile-info small{color:var(--muted);font-size:11px;display:block;margin-top:3px}
+.profile-actions{display:flex;gap:6px;flex-wrap:wrap}
+.progress-wrap{margin:10px 0 22px}.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:9px}.progress{height:5px;background:#303640;border-radius:99px;display:flex;gap:4px;overflow:hidden}.progress span{height:100%;flex:1;background:#343b46;border-radius:99px}.progress span.done{background:var(--accent)}
+.form-title{font-size:20px;margin:0 0 5px}.form-sub{color:var(--muted);font-size:12px;line-height:1.8;margin:0 0 18px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:7px;min-width:0}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#d4d9e0;font-weight:600}.field label em{font-style:normal;color:var(--muted);font-weight:400}
+input,select,textarea{width:100%;background:#151920;border:1px solid var(--line);border-radius:12px;padding:12px 11px;color:var(--text);outline:none;font-size:13px;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #a3e63518}input::placeholder,textarea::placeholder{color:#66707e}
+select{appearance:none}textarea{resize:vertical;min-height:80px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choice{position:relative}.choice input{position:absolute;opacity:0;pointer-events:none}.choice span{display:flex;align-items:center;gap:8px;background:#151920;border:1px solid var(--line);border-radius:12px;padding:11px;font-size:12px;color:#cbd1d9;min-height:43px}.choice input:checked+span{border-color:var(--accent);background:#26321b;color:var(--accent)}
+.choice span:before{content:"";width:13px;height:13px;border:1px solid #68717e;border-radius:4px;flex-shrink:0}.choice input:checked+span:before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px #26321b}
+.nav-buttons{display:flex;gap:9px;margin-top:20px}.nav-buttons .btn{flex:1}
+.notice{background:#242d20;border:1px solid #3b5128;color:#c8e8a1;border-radius:12px;padding:11px 12px;font-size:11px;line-height:1.8;margin:12px 0}
+.notice.warn{background:#3b2227;border-color:#63333b;color:#ffb3b3}.notice.info{background:#1f2a38;border-color:#33506f;color:#b5d4f4}
+.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px}.metric{background:var(--panel2);border-radius:13px;padding:12px}.metric small{display:block;color:var(--muted);font-size:10px}.metric strong{display:block;font-size:18px;margin-top:4px}
+.detail-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.detail-row:last-child{border:0}.detail-row span{color:var(--muted)}
+.toast{position:fixed;bottom:84px;left:16px;right:16px;max-width:480px;margin:auto;background:#e6f7c8;color:#18210e;padding:12px 15px;border-radius:13px;font-size:12px;font-weight:700;box-shadow:0 8px 30px #0008;z-index:50;display:none}
+.footer-note{text-align:center;color:#68717e;font-size:10px;line-height:1.8;padding:12px 8px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#181c23f2;border-top:1px solid var(--line);display:none;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.nav.on{display:flex}.nav button{background:none;border:0;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;flex:1}.nav button b{font-size:19px;font-weight:400}.nav button.on{color:var(--accent)}
+.ov{position:fixed;inset:0;background:#000b;z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--panel);width:min(100%,760px);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(26px + env(safe-area-inset-bottom));border:1px solid var(--line)}
+.tag{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:3px 9px;font-size:10px;color:#cbd1d9;margin:2px}.tag.g{background:#26321b;color:var(--accent);border-color:#3b5128}.tag.r{background:#3b2227;color:#ffb3b3;border-color:#63333b}
+.row{display:flex;gap:8px;align-items:center}.grow{flex:1;min-width:0}.mut{color:var(--muted);font-size:12px;line-height:1.9}.sm{font-size:11px}
+.ex{padding:11px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}.ex.tap{cursor:pointer}
+.bar{height:7px;background:#303640;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.bub{padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.9;margin:7px 0;white-space:pre-wrap}.bub.u{background:#26321b;margin-left:34px}.bub.a{background:var(--panel2);margin-right:34px}
+.setrow{display:grid;grid-template-columns:22px 1fr 1fr 46px 40px 28px;gap:6px;align-items:center;margin-bottom:6px;font-size:12px}.setrow input{padding:9px 4px;text-align:center}.setrow .ck{height:38px;border-radius:10px;border:1px solid var(--line);background:#151920;color:var(--muted)}.setrow .ck.on{background:var(--accent);color:#111;border-color:var(--accent)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.g3 label{font-size:10px;color:var(--muted);display:block;margin-bottom:3px}.g3 input{padding:8px 4px;text-align:center;font-size:12px}
+.ib{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:9px;width:30px;height:30px;font-size:13px}
+#timer{position:fixed;bottom:74px;left:50%;transform:translateX(-50%);background:var(--accent);color:#111;padding:10px 18px;border-radius:99px;font-weight:800;font-size:15px;z-index:12;display:none;box-shadow:0 8px 30px #0008}
+.chart{width:100%;height:auto;direction:ltr;background:#151920;border-radius:12px}
+.muscle{fill:#323a46;stroke:#111318;stroke-width:1.5;cursor:pointer;transition:.15s}.muscle:hover{fill:#4b5a3a}.muscle.sel{fill:var(--accent)}
+ul.l{margin:6px 0;padding:0 18px;font-size:12px;line-height:2;color:#d4d9e0}
+h4{margin:14px 0 5px;font-size:13px;color:var(--accent)}
+@media(min-width:600px){.app{padding-top:28px}.fields{gap:16px}.panel{padding:22px}.hero h2{font-size:28px}}
+@media(max-width:370px){.app{padding-inline:11px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.profile-actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="logo">IL</div><div><h1>IRON LIBRARY</h1><p>مربی هوشمند بدنسازی · نسخه ۲.۱</p></div></div>
+    <div id="topR"></div>
+  </header>
+  <main id="app"></main>
+  <div class="footer-note">اطلاعات روی همین دستگاه ذخیره می‌شود. به‌طور منظم از بخش «پشتیبان‌گیری» نسخه پشتیبان بگیر. این برنامه جایگزین پزشک یا مربی حضوری نیست.</div>
+</div>
+<nav class="nav" id="nav"></nav>
+<div id="timer"></div>
+<div id="modal"></div>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="imp" accept="application/json" style="display:none">
+<script>
+"use strict";
+/* ===== داده‌های پایه ===== */
+const M={ch:'سینه',ba:'زیربغل و پشت',sh:'سرشانه',bi:'جلو بازو',tr:'پشت بازو',fo:'ساعد',qu:'چهارسر ران',ha:'همسترینگ',gl:'باسن',ca:'ساق پا',ab:'شکم و میان‌تنه',tp:'کول'};
+const EQ={bb:'هالتر',db:'دمبل',cb:'سیم‌کش',ma:'دستگاه',bw:'وزن بدن',bd:'کش مقاومتی'};
+const LV={1:'مبتدی',2:'متوسط',3:'پیشرفته'};
+const PT={hp:'پرس افقی',vp:'پرس عمودی',hr:'کشش افقی',vr:'کشش عمودی',sq:'اسکوات',hi:'لولا (هیپ)',lu:'تک‌پا',is:'تک‌مفصلی',cr:'میان‌تنه',ca:'ساق'};
+/* فرمت: نام|English|عضله|ثانویه|تجهیزات|سطح|الگو|پرچم‌های ریسک (k زانو، s شانه، b کمر، w مچ، e آرنج) */
+const RAW=`پرس سینه هالتر|Barbell Bench Press|ch|tr,sh|bb|2|hp|s
+پرس سینه شیب‌دار هالتر|Incline Barbell Press|ch|sh,tr|bb|2|hp|s
+پرس سینه شیب‌منفی هالتر|Decline Barbell Press|ch|tr|bb|2|hp|s
+پرس سینه دمبل|Dumbbell Bench Press|ch|tr,sh|db|1|hp|
+پرس شیب‌دار دمبل|Incline Dumbbell Press|ch|sh,tr|db|1|hp|
+پرس سینه دمبل دست‌خنثی|Neutral-Grip DB Press|ch|tr|db|1|hp|
+پرس سینه دستگاه|Machine Chest Press|ch|tr,sh|ma|1|hp|
+پرس شیب‌دار دستگاه|Incline Machine Press|ch|sh,tr|ma|1|hp|
+پرس سینه اسمیت|Smith Machine Bench Press|ch|tr,sh|ma|1|hp|
+پرس زمینی دمبل|DB Floor Press|ch|tr|db|1|hp|
+فلای دمبل|Dumbbell Fly|ch|sh|db|2|is|s
+فلای شیب‌دار دمبل|Incline Dumbbell Fly|ch|sh|db|2|is|s
+کراس‌اور سیم‌کش بالا|Cable Crossover|ch|sh|cb|1|is|
+کراس‌اور سیم‌کش پایین به بالا|Low-to-High Cable Fly|ch|sh|cb|1|is|
+فلای سیم‌کش خوابیده|Cable Bench Fly|ch|sh|cb|2|is|
+پک‌دک|Pec Deck Fly|ch|sh|ma|1|is|
+شنا|Push-Up|ch|tr,sh|bw|1|hp|w
+شنا پا بالا|Decline Push-Up|ch|sh,tr|bw|2|hp|w
+شنا با کش|Banded Push-Up|ch|tr|bd|2|hp|w
+پرس سینه با کش|Band Chest Press|ch|tr|bd|1|hp|
+دیپ مخصوص سینه|Chest Dip|ch|tr,sh|bw|3|hp|se
+پولاور دمبل|Dumbbell Pullover|ch|ba,tr|db|2|is|s
+بارفیکس دست‌باز|Pull-Up|ba|bi,fo|bw|3|vr|s
+بارفیکس دست‌معکوس|Chin-Up|ba|bi|bw|2|vr|
+بارفیکس کمکی دستگاه|Assisted Pull-Up|ba|bi|ma|1|vr|
+لت‌پول جلو|Lat Pulldown|ba|bi|cb|1|vr|
+لت‌پول دست‌جمع|Close-Grip Lat Pulldown|ba|bi|cb|1|vr|
+لت‌پول دست‌معکوس|Reverse-Grip Pulldown|ba|bi|cb|1|vr|
+لت‌پول تک‌دست|Single-Arm Pulldown|ba|bi|cb|2|vr|
+لت‌پول با کش|Band Pulldown|ba|bi|bd|1|vr|
+زیربغل هالتر خم|Barbell Bent-Over Row|ba|bi,ha|bb|2|hr|b
+زیربغل هالتر دست‌معکوس|Yates Row|ba|bi|bb|3|hr|b
+زیربغل تک‌دست دمبل|One-Arm Dumbbell Row|ba|bi|db|1|hr|
+زیربغل دمبل سینه‌تکیه|Chest-Supported DB Row|ba|bi|db|1|hr|
+زیربغل سیم‌کش نشسته|Seated Cable Row|ba|bi|cb|1|hr|
+زیربغل تک‌دست سیم‌کش|Single-Arm Cable Row|ba|bi|cb|1|hr|
+زیربغل دستگاه|Machine Row|ba|bi|ma|1|hr|
+زیربغل تی‌بار|T-Bar Row|ba|bi|bb|2|hr|b
+زیربغل اسمیت|Smith Machine Row|ba|bi|ma|2|hr|b
+زیربغل با کش|Band Row|ba|bi|bd|1|hr|
+زیربغل بدنی (اینورتد رو)|Inverted Row|ba|bi|bw|1|hr|
+پول‌داون دست‌صاف سیم‌کش|Straight-Arm Pulldown|ba|tr|cb|1|is|
+ددلیفت|Conventional Deadlift|ba|ha,gl,qu|bb|3|hi|b
+ددلیفت رک|Rack Pull|ba|tp,gl|bb|2|hi|b
+هایپراکستنشن|Back Extension|ba|gl,ha|bw|1|hi|b
+شراگ هالتر|Barbell Shrug|tp||bb|1|is|
+شراگ دمبل|Dumbbell Shrug|tp|fo|db|1|is|
+شراگ اسمیت|Smith Shrug|tp||ma|1|is|
+پرس سرشانه هالتر ایستاده|Standing Overhead Press|sh|tr,ch|bb|2|vp|sb
+پرس سرشانه هالتر نشسته|Seated Barbell Press|sh|tr|bb|2|vp|s
+پرس سرشانه دمبل|Seated DB Shoulder Press|sh|tr|db|1|vp|s
+پرس آرنولد|Arnold Press|sh|tr|db|2|vp|s
+پرس سرشانه دستگاه|Machine Shoulder Press|sh|tr|ma|1|vp|
+پرس سرشانه اسمیت|Smith Shoulder Press|sh|tr|ma|1|vp|s
+پوش پرس|Push Press|sh|tr,qu|bb|3|vp|sb
+پایک شنا|Pike Push-Up|sh|tr|bw|2|vp|sw
+نشر جانب دمبل|Dumbbell Lateral Raise|sh||db|1|is|
+نشر جانب سیم‌کش|Cable Lateral Raise|sh||cb|1|is|
+نشر جانب دستگاه|Machine Lateral Raise|sh||ma|1|is|
+نشر جانب با کش|Band Lateral Raise|sh||bd|1|is|
+نشر از جلو دمبل|Dumbbell Front Raise|sh||db|1|is|
+نشر از جلو سیم‌کش|Cable Front Raise|sh||cb|1|is|
+نشر خم دمبل (سرشانه خلفی)|Bent-Over Rear Delt Fly|sh|tp|db|1|is|
+نشر خم سیم‌کش (سرشانه خلفی)|Cable Rear Delt Fly|sh|tp|cb|1|is|
+ریر دلت دستگاه (سرشانه خلفی)|Reverse Pec Deck|sh|tp|ma|1|is|
+فیس‌پول (سرشانه خلفی)|Face Pull|sh|tp,ba|cb|1|is|
+پول‌اپارت با کش (سرشانه خلفی)|Band Pull-Apart|sh|tp|bd|1|is|
+زیربغل بلند (آپرایت رو)|Upright Row|sh|tp,bi|bb|2|vr|s
+جلو بازو هالتر|Barbell Curl|bi|fo|bb|1|is|
+جلو بازو هالتر خم (EZ)|EZ-Bar Curl|bi|fo|bb|1|is|
+جلو بازو دمبل|Alternating DB Curl|bi|fo|db|1|is|
+جلو بازو چکشی|Hammer Curl|bi|fo|db|1|is|
+جلو بازو لارنس هالتر|Preacher Curl|bi||bb|2|is|
+جلو بازو لارنس دمبل|Single-Arm DB Preacher Curl|bi||db|2|is|
+جلو بازو لارنس دستگاه|Machine Preacher Curl|bi||ma|1|is|
+جلو بازو تمرکزی|Concentration Curl|bi||db|1|is|
+جلو بازو شیب‌دار|Incline DB Curl|bi||db|2|is|
+جلو بازو سیم‌کش|Cable Curl|bi||cb|1|is|
+جلو بازو چکشی طناب سیم‌کش|Cable Rope Hammer Curl|bi|fo|cb|1|is|
+جلو بازو اسپایدر|Spider Curl|bi||db|2|is|
+جلو بازو زاتمن|Zottman Curl|bi|fo|db|2|is|
+جلو بازو با کش|Band Curl|bi||bd|1|is|
+پشت بازو سیم‌کش میله|Triceps Pushdown|tr||cb|1|is|
+پشت بازو سیم‌کش طناب|Rope Pushdown|tr||cb|1|is|
+پشت بازو سیم‌کش معکوس|Reverse-Grip Pushdown|tr||cb|1|is|
+پشت بازو سیم‌کش بالای سر|Overhead Cable Extension|tr||cb|1|is|
+پشت بازو دمبل بالای سر|Overhead DB Extension|tr||db|1|is|e
+پشت بازو هالتر خوابیده|Skull Crusher|tr||bb|2|is|e
+پشت بازو دمبل خوابیده|Lying DB Extension|tr||db|2|is|e
+کیک‌بک دمبل|DB Triceps Kickback|tr||db|1|is|
+پرس دست‌جمع هالتر|Close-Grip Bench Press|tr|ch,sh|bb|2|hp|we
+دیپ پارالل (پشت بازو)|Triceps Dip|tr|ch,sh|bw|2|hp|se
+دیپ نیمکت|Bench Dip|tr|sh|bw|1|hp|sw
+دیپ دستگاه|Machine Dip|tr|ch|ma|1|hp|
+شنا الماسی|Diamond Push-Up|tr|ch|bw|2|hp|we
+پشت بازو با کش|Band Pushdown|tr||bd|1|is|
+پشت بازو دستگاه|Machine Triceps Extension|tr||ma|1|is|
+مچ دست هالتر|Barbell Wrist Curl|fo||bb|1|is|w
+مچ دست معکوس|Reverse Wrist Curl|fo||db|1|is|w
+جلو بازو معکوس|Reverse Curl|fo|bi|bb|1|is|
+مچ دست سیم‌کش|Cable Wrist Curl|fo||cb|1|is|w
+چرخش مچ دمبل|DB Pronation-Supination|fo||db|1|is|
+آویزان ماندن از بار|Dead Hang|fo|ba|bw|1|is|s
+راه رفتن کشاورز|Farmer's Walk|fo|tp,ab|db|1|cr|
+اسکوات هالتر|Barbell Back Squat|qu|gl,ha|bb|2|sq|kb
+اسکوات جلو|Front Squat|qu|gl|bb|3|sq|kbw
+اسکوات اسمیت|Smith Machine Squat|qu|gl|ma|1|sq|k
+اسکوات گابلت|Goblet Squat|qu|gl|db|1|sq|k
+اسکوات هاک|Hack Squat|qu|gl|ma|1|sq|k
+پرس پا|Leg Press|qu|gl,ha|ma|1|sq|k
+پرس پا تک‌پا|Single-Leg Press|qu|gl|ma|2|sq|k
+جلوپا دستگاه|Leg Extension|qu||ma|1|is|k
+لانج راه‌رونده دمبل|Walking Lunge|qu|gl,ha|db|2|lu|k
+لانج عقب‌رو|Reverse Lunge|qu|gl|db|1|lu|k
+اسکوات بلغاری|Bulgarian Split Squat|qu|gl|db|2|lu|k
+لانج اسمیت|Smith Split Squat|qu|gl|ma|1|lu|k
+استپ‌آپ|Step-Up|qu|gl|db|1|lu|k
+اسکوات وزن بدن|Bodyweight Squat|qu|gl|bw|1|sq|
+اسکوات با کش|Banded Squat|qu|gl|bd|1|sq|
+اسکوات مکث|Pause Squat|qu|gl|bb|3|sq|kb
+اسکوات سیسی|Sissy Squat|qu||bw|3|is|k
+اسکوات جعبه|Box Squat|qu|gl,ha|bb|2|sq|b
+ددلیفت رومانیایی هالتر|Romanian Deadlift|ha|gl,ba|bb|2|hi|b
+ددلیفت رومانیایی دمبل|DB Romanian Deadlift|ha|gl|db|1|hi|
+ددلیفت پا صاف|Stiff-Leg Deadlift|ha|gl|bb|2|hi|b
+ددلیفت تک‌پا دمبل|Single-Leg RDL|ha|gl|db|2|hi|
+گود مورنینگ|Good Morning|ha|gl,ba|bb|3|hi|b
+پشت‌پا خوابیده|Lying Leg Curl|ha||ma|1|is|
+پشت‌پا نشسته|Seated Leg Curl|ha||ma|1|is|
+پشت‌پا ایستاده|Standing Leg Curl|ha||ma|1|is|
+پشت‌پا سیم‌کش|Cable Leg Curl|ha||cb|2|is|
+پشت‌پا با کش|Band Leg Curl|ha||bd|1|is|
+پشت‌پا اسلایدر|Slider Leg Curl|ha|gl|bw|2|is|
+نوردیک کرل|Nordic Curl|ha||bw|3|is|k
+گلوت‌هم ریز|Glute-Ham Raise|ha|gl|ma|3|hi|
+هیپ‌تراست هالتر|Barbell Hip Thrust|gl|ha,qu|bb|2|hi|
+هیپ‌تراست دستگاه|Machine Hip Thrust|gl|ha|ma|1|hi|
+هیپ‌تراست دمبل|DB Hip Thrust|gl|ha|db|1|hi|
+گلوت بریج|Glute Bridge|gl|ha|bw|1|hi|
+هیپ‌تراست تک‌پا|Single-Leg Hip Thrust|gl|ha|bw|2|hi|
+گلوت بریج با کش|Banded Glute Bridge|gl|ha|bd|1|hi|
+کشش سیم‌کش از بین پا (پول‌ثرو)|Cable Pull-Through|gl|ha|cb|1|hi|
+ددلیفت سومو|Sumo Deadlift|gl|qu,ha,ba|bb|3|hi|b
+هایپراکستنشن معکوس|Reverse Hyperextension|gl|ha,ba|ma|2|hi|
+کیک‌بک سیم‌کش|Cable Kickback|gl|ha|cb|1|is|
+ابداکشن لگن دستگاه|Hip Abduction Machine|gl||ma|1|is|
+راه رفتن جانبی با کش|Banded Lateral Walk|gl||bd|1|is|
+دانکی کیک|Donkey Kick|gl|ha|bw|1|is|
+لانج کرتسی|Curtsy Lunge|gl|qu|db|2|lu|k
+ساق ایستاده دستگاه|Standing Calf Raise|ca||ma|1|ca|
+ساق نشسته|Seated Calf Raise|ca||ma|1|ca|
+ساق پرس پا|Leg Press Calf Raise|ca||ma|1|ca|
+ساق تک‌پا دمبل|Single-Leg DB Calf Raise|ca||db|1|ca|
+ساق اسمیت|Smith Calf Raise|ca||ma|1|ca|
+ساق با وزن بدن (روی پله)|Bodyweight Calf Raise|ca||bw|1|ca|
+ساق خر|Donkey Calf Raise|ca||ma|2|ca|
+ساق با کش|Banded Calf Raise|ca||bd|1|ca|
+بالا آوردن پنجه (ساق جلو)|Tibialis Raise|ca||bw|1|ca|
+کرانچ|Crunch|ab||bw|1|cr|
+کرانچ سیم‌کش|Cable Crunch|ab||cb|1|cr|
+کرانچ دستگاه|Machine Crunch|ab||ma|1|cr|
+کرانچ معکوس|Reverse Crunch|ab||bw|1|cr|
+دراز و نشست|Sit-Up|ab|qu|bw|1|cr|b
+دراز و نشست شیب‌منفی|Decline Sit-Up|ab||bw|2|cr|b
+وی‌آپ|V-Up|ab||bw|2|cr|b
+بالا آوردن پا خوابیده|Lying Leg Raise|ab||bw|1|cr|b
+بالا آوردن زانو آویزان|Hanging Knee Raise|ab||bw|2|cr|
+بالا آوردن پا آویزان|Hanging Leg Raise|ab||bw|3|cr|s
+پلانک|Plank|ab||bw|1|cr|w
+پلانک جانبی|Side Plank|ab||bw|1|cr|s
+چرخ شکم|Ab Wheel Rollout|ab|sh|bw|3|cr|bs
+چرخش روسی|Russian Twist|ab||bw|1|cr|b
+دوچرخه هوایی|Bicycle Crunch|ab||bw|1|cr|
+وودچاپر سیم‌کش|Cable Woodchop|ab||cb|2|cr|
+پالوف پرس|Pallof Press|ab||cb|1|cr|
+دد باگ|Dead Bug|ab||bw|1|cr|
+برد داگ|Bird Dog|ab|ba,gl|bw|1|cr|
+هالو هولد|Hollow Hold|ab||bw|2|cr|
+کوهنورد|Mountain Climber|ab|sh|bw|1|cr|w
+خم جانبی دمبل|Dumbbell Side Bend|ab||db|1|cr|
+حمل چمدان|Suitcase Carry|ab|fo,tp|db|1|cr|`;
+const EXS=RAW.trim().split('\n').map((r,i)=>{const[a,b,pm,sc,eq,lv,pt,fl]=r.split('|');return{id:i,fa:a,en:b,pm,sec:sc?sc.split(','):[],eq,lv:+lv,pt,fl:fl||'',comp:!['is','cr','ca'].includes(pt)}});
+
+/* قالب آموزش اجرا بر اساس الگوی حرکتی */
+const TECH={
+hp:{j:'شانه، آرنج، مفصل کتف',rom:'پایین آوردن کنترل‌شده تا کشش راحت عضله و بالا آوردن تا قفل نرم آرنج',pos:'کتف‌ها جمع و پایین، قوس طبیعی کمر، پاها محکم روی زمین',st:'کتف‌ها را عقب و پایین ببند و وزنه را با آرنج نیمه‌قفل آماده کن',steps:['با دم، وزنه را کنترل‌شده پایین بیاور','در پایین بدون ضربه مکث کوتاهی کن','با بازدم در مسیر ثابت فشار بده'],br:'دم هنگام پایین آوردن، بازدم هنگام فشار',tempo:'2-1-1-0',err:['پرتاب وزنه یا بلند شدن باسن','باز شدن بیش‌ازحد آرنج‌ها','بالا آمدن شانه‌ها به سمت گوش'],safe:'در بار سنگین از همیار یا قفسه ایمنی استفاده کن',stab:'مرکز بدن، چرخاننده‌های کتف'},
+vp:{j:'شانه، آرنج، کتف',rom:'از ارتفاع شانه تا بالای سر با قفل نرم آرنج',pos:'کمر خنثی، شکم و باسن منقبض، پشت صاف',st:'مچ‌ها را روی آرنج نگه دار و شکم را سفت کن',steps:['وزنه را مستقیم بالای سر ببر','سر را کمی عقب ببر تا مسیر آزاد شود','با کنترل به ارتفاع شانه برگردان'],br:'دم قبل از فشار، بازدم هنگام بالا رفتن',tempo:'2-0-1-0',err:['قوس زیاد کمر','کمک گرفتن از پا (جز در پوش‌پرس)','حرکت وزنه رو به جلو'],safe:'در صورت درد جلوی شانه دامنه را کم کن یا حرکت را قطع کن',stab:'مرکز بدن، تراپز، سراتوس'},
+hr:{j:'شانه، آرنج، مفصل کتف',rom:'کشیدن آرنج به عقب تا انقباض کتف و بازگشت با کشش کنترل‌شده',pos:'ستون فقرات خنثی، سینه رو به جلو، زانوها کمی خم',st:'پیش از کشیدن، کتف‌ها را کمی فعال کن',steps:['آرنج را به سمت لگن/پشت بکش','لحظه‌ای کتف‌ها را جمع کن','با کنترل به حالت کشیده برگرد'],br:'بازدم هنگام کشیدن، دم هنگام برگشت',tempo:'2-1-1-0',err:['استفاده از تاب بدن','کشیدن با دست به‌جای آرنج','گرد شدن کمر'],safe:'کمر را خنثی نگه دار و در خستگی زیاد وزنه را کم کن',stab:'کمر، مرکز بدن، تراپز'},
+vr:{j:'شانه، آرنج، مفصل کتف',rom:'از کشش کامل زیربغل تا رساندن آرنج‌ها به پهلو/سینه به بار',pos:'سینه رو به بالا، کتف‌ها پایین، بدن ثابت',st:'با کشیدن کتف‌ها به پایین شروع کن، سپس آرنج را پایین بیاور',steps:['اول کتف‌ها را پایین بکش','آرنج‌ها را به سمت پهلو بیاور','با کنترل به حالت کشیده برگرد'],br:'بازدم هنگام کشیدن، دم هنگام برگشت',tempo:'3-0-1-1',err:['تاب خوردن بدن','عقب بردن بیش‌ازحد تنه','رها کردن ناگهانی در برگشت'],safe:'در درد شانه از دستگیره خنثی یا دستگاه کمکی استفاده کن',stab:'مرکز بدن، چرخاننده‌های کتف'},
+sq:{j:'لگن، زانو، مچ پا',rom:'پایین رفتن تا عمقی که کمر خنثی و پاشنه‌ها روی زمین بمانند',pos:'پاها حدود عرض شانه، پنجه‌ها کمی باز، زانوها در راستای پنجه',st:'شکم را سفت کن، قفسه سینه بالا و وزن روی کل کف پا',steps:['با دم لگن و زانو را هم‌زمان خم کن','تا عمق کنترل‌شده پایین برو','با بازدم از کف پا فشار بده و بایست'],br:'دم قبل از فرود، بازدم در صعود',tempo:'3-1-1-0',err:['ریزش زانوها به داخل','بلند شدن پاشنه','گرد شدن کمر در پایین'],safe:'با هالتر از قفسه ایمنی استفاده کن؛ در درد زانو دامنه را کم کن',stab:'مرکز بدن، کمر، عضلات اطراف لگن'},
+hi:{j:'لگن، زانو (کم)',rom:'عقب رفتن لگن تا کشش همسترینگ و بازگشت با انقباض باسن',pos:'ستون فقرات خنثی، زانوها کمی خم، وزنه نزدیک بدن',st:'لگن را عقب بده و شکم را سفت کن',steps:['لگن را عقب ببر بدون گرد کردن کمر','تا کشش همسترینگ پایین برو','با فشار لگن به جلو برگرد'],br:'دم در پایین رفتن، بازدم در برگشت',tempo:'3-0-1-1',err:['گرد شدن کمر','خم کردن بیش‌ازحد زانو','دور شدن وزنه از بدن'],safe:'کمر را خنثی نگه دار؛ با بار سنگین از کمربند و تکنیک مطمئن استفاده کن',stab:'کمر، مرکز بدن، گریپ'},
+lu:{j:'لگن، زانو، مچ پا',rom:'پایین رفتن تا زانوی عقب نزدیک زمین و بازگشت کنترل‌شده',pos:'تنه کمی متمایل به جلو، قدم‌ها به اندازه کافی بلند',st:'تعادل بگیر و وزن را روی پای جلو بیانداز',steps:['قدم بردار و کنترل‌شده پایین برو','زانوی جلو را در راستای پنجه نگه دار','با فشار پای جلو برگرد'],br:'دم در پایین رفتن، بازدم در برگشت',tempo:'2-0-1-0',err:['تاب خوردن بدن','ریزش زانو به داخل','قدم بسیار کوتاه'],safe:'در تعادل ضعیف اول با وزن بدن یا کنار دیوار تمرین کن',stab:'مرکز بدن، عضلات اطراف لگن و مچ پا'},
+is:{j:'یک مفصل اصلی',rom:'دامنه کامل و کنترل‌شده بدون تاب و کمک بدن',pos:'بدن پایدار، مفاصل غیرهدف ثابت',st:'وزنه سبک‌تر از حرکات ترکیبی بگیر و روی انقباض عضله هدف تمرکز کن',steps:['حرکت را آرام و بدون تاب شروع کن','در نقطه انقباض مکث کوتاه کن','با کنترل به حالت کشیده برگرد'],br:'بازدم در فاز سخت',tempo:'2-1-1-0',err:['تاب دادن با بدن','سرعت زیاد','وزنه سنگین‌تر از توان کنترل'],safe:'در درد مفصل حرکت را قطع کن؛ درد عضلانی ملایم عادی است نه درد مفصل',stab:'مرکز بدن'},
+cr:{j:'ستون فقرات، لگن',rom:'حرکت کنترل‌شده با تمرکز بر مرکز بدن؛ کیفیت مهم‌تر از تعداد است',pos:'کمر در وضعیت کنترل‌شده، شکم منقبض',st:'شکم را سفت کن و نفس را قفل نکن',steps:['وضعیت را پایدار بگیر','حرکت را آرام انجام بده','بدون شتاب برگرد'],br:'بازدم در فاز سخت، دم هنگام برگشت',tempo:'2-1-1-0',err:['کشیدن گردن با دست','قوس شدید کمر','حرکت پرشتاب'],safe:'در درد کمر دامنه را کم کن یا حرکت ایستا انتخاب کن',stab:'کل میان‌تنه'},
+ca:{j:'مچ پا',rom:'کشش کامل پایین و بالا رفتن کامل روی پنجه',pos:'زانو تقریباً صاف (جز ساق نشسته)، توپی پا روی سطح',st:'در پایین کشش کامل بگیر',steps:['تا بالاترین نقطه بالا بیا','یک ثانیه مکث کن','آرام و کامل پایین بیا'],br:'طبیعی و منظم',tempo:'2-1-1-1',err:['پرش و دامنه کوتاه','نداشتن مکث','تکیه بیش‌ازحد روی کنارهٔ پا'],safe:'حرکت را آرام انجام بده تا فشار روی تاندون آشیل مدیریت شود',stab:'مچ پا'}
+};
+const MI={ch:'عضله سینه‌ای بزرگ: نزدیک کردن بازو به خط وسط و فشار به جلو.',ba:'لت‌ها و عضلات میان‌پشت: کشیدن بازو به پایین/عقب و پایداری کتف.',sh:'دلتوئید (جلو، جانب، خلفی): بالا بردن و چرخاندن بازو.',bi:'دوسر بازو: خم کردن آرنج و چرخش ساعد.',tr:'سه‌سر بازو: صاف کردن آرنج؛ بیشترین حجم بازو.',fo:'عضلات ساعد: قدرت گرفتن و حرکت مچ.',qu:'چهارسر ران: صاف کردن زانو و فرود/صعود.',ha:'همسترینگ: خم کردن زانو و باز کردن لگن.',gl:'عضلات باسن: باز کردن لگن و پایداری لگن.',ca:'عضلات ساق: بالا آمدن روی پنجه و پایداری مچ.',ab:'شکم و میان‌تنه: پایداری ستون فقرات و انتقال نیرو.',tp:'کول (تراپز): بالا بردن و پایدار کردن کتف.'};
+const ITEMS_LABEL=1;
+/* ===== ابزارهای کمکی ===== */
+const nz=s=>String(s??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const nn=s=>nz(s).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\s]/g,'');
+const num=v=>{const n=parseFloat(nz(v));return isNaN(n)?0:n};
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const fn=n=>fa(Math.round(n*10)/10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const daysAgo=s=>Math.floor((Date.now()-new Date(s+'T12:00:00').getTime())/864e5);
+const fd=s=>new Date(s+'T12:00:00').toLocaleDateString('fa-IR',{month:'short',day:'numeric'});
+const uid=p=>p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const e1=(w,r)=>r<=1?w:w*(1+r/30);
+const PRI={'سینه':'ch','پشتوزیربغل':'ba','سرشانه':'sh','جلوبازو':'bi','پشتبازو':'tr','ساعد':'fo','چهارسرران':'qu','همسترینگ':'ha','باسن':'gl','ساق':'ca','شکم':'ab','کول':'tp'};
+const EQMAP={'دمبل':'db','هالتر':'bb','سیمکش':'cb','دستگاهها':'ma','کشمقاومتی':'bd','وزنبدن':'bw'};
+const GC={hyp:{n:'افزایش حجم',c:[6,10],i:[10,15],rc:120,ri:75,rir:2},str:{n:'قدرت',c:[3,6],i:[8,12],rc:180,ri:90,rir:2},fat:{n:'کاهش چربی',c:[8,12],i:[12,15],rc:75,ri:60,rir:2},end:{n:'استقامت',c:[15,20],i:[20,25],rc:45,ri:40,rir:3},fit:{n:'تناسب اندام',c:[8,12],i:[12,15],rc:90,ri:60,rir:2}};
+function goalKey(p){const g=nn((p.goals||[])[0]||'');return g.includes('قدرت')?'str':g.includes('چربی')&&!g.includes('حداقل')?'fat':g.includes('استقامت')?'end':g.includes('تناسب')?'fit':'hyp'}
+function lvKey(p){const l=nn(p.level);if(l.includes('پیشرفته'))return 3;if(l.includes('متوسط'))return 2;if(l.includes('مبتدی'))return 1;const x=nn(p.experience);if(x.includes('بیشتر'))return 3;if(x.includes('تا5')||x.includes('1تا2'))return 2;return 1}
+function eqSet(p){const e=p.equipment||[];if(!e.length||e.some(x=>nn(x).includes('باشگاهکامل')))return new Set(Object.keys(EQ));const s=new Set(['bw']);e.forEach(x=>EQMAP[nn(x)]&&s.add(EQMAP[nn(x)]));return s}
+function riskFlags(p){const t=nn((p.limitations||'')+' '+(p.notes||''));const f=new Set();[['k',/زانو|مینیسک|رباط/],['s',/شانه|روتیتور|کتف/],['b',/کمر|دیسک|ستون|مهره|سیاتیک/],['w',/مچ/],['e',/آرنج|تنیس/]].forEach(([k,r])=>r.test(t)&&f.add(k));return f}
+const toks=s=>String(s||'').split(/[,،\n;؛]+/).map(nn).filter(x=>x.length>2);
+const hit=(ex,t)=>{const n=nn(ex.fa);return n.includes(t)||t.includes(n)};
+function ctxFor(p){return{eq:eqSet(p),lv:lvKey(p),flags:riskFlags(p),fav:toks(p.favoriteExercises),dis:toks(p.dislikedExercises),pri:(p.musclePriorities||[]).map(x=>PRI[nn(x)]).filter(Boolean),g:goalKey(p),assumed:!(p.equipment||[]).length}}
+function allowed(ex,c){return c.eq.has(ex.eq)&&![...ex.fl].some(f=>c.flags.has(f))&&!c.dis.some(t=>hit(ex,t))&&ex.lv-c.lv<=1}
+/* ===== داده‌های فعال ===== */
+let A=null,D=null;
+const activePlan=()=>D&&D.plans.find(p=>p.id===D.activePlan)||null;
+function exHist(id){return D.logs.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).map(l=>{const x=l.exs.find(e=>e.id===id);if(!x)return null;const ss=x.sets.filter(s=>num(s.r)>0&&!s.warm);if(!ss.length)return null;const b=ss.reduce((a,s)=>e1(num(s.w),num(s.r))>e1(num(a.w),num(a.r))?s:a);return{date:l.date,w:num(b.w),r:num(b.r),rir:(b.rir===''||b.rir==null)?null:num(b.rir),e:e1(num(b.w),num(b.r)),n:ss.length}}).filter(Boolean)}
+const stagnant=h=>h.length>=3&&Math.max(...h.slice(-3).map(x=>x.e))<=h[h.length-3].e*1.01;
+function volume(d=7){const v={};D.logs.filter(l=>daysAgo(l.date)<d).forEach(l=>l.exs.forEach(x=>{const e=EXS[x.id];if(!e)return;const n=x.sets.filter(s=>num(s.r)>0&&!s.warm).length;v[e.pm]=(v[e.pm]||0)+n;e.sec.forEach(m=>v[m]=(v[m]||0)+n*.5)}));return v}
+function planVol(pl){const v={};pl.days.forEach(d=>d.items.forEach(it=>{const e=EXS[it.ex];if(!e)return;v[e.pm]=(v[e.pm]||0)+it.sets;e.sec.forEach(m=>v[m]=(v[m]||0)+it.sets*.5)}));return v}
+function recScore(r){return(num(r.sleep)+num(r.energy)+(6-num(r.sore))+(6-num(r.stress)))/4}
+function recAvg(){const r=D.rec.filter(x=>daysAgo(x.date)<7);return r.length?r.reduce((a,x)=>a+recScore(x),0)/r.length:null}
+function suggestW(id,it){const h=exHist(id);if(!h.length)return null;const L=h[h.length-1];if(L.r>=it.rmax&&(L.rir==null||L.rir<=2)){const nw=Math.round(Math.max(L.w+1.25,L.w*1.03)/1.25)*1.25;return{w:nw,t:'افزایش به '+fn(nw)+' کیلو'}}return{w:L.w,t:'تکرار '+fn(L.w)+' کیلو و افزایش تکرار'}}
+/* ===== موتور هوشمند برنامه‌ریزی ===== */
+const SPL={FBA:['qu','ch','ba','sh','ha','bi','tr','ab'],FBB:['gl','ba','ch','qu','sh','tr','bi','ca'],UP:['ch','ba','sh','ch','ba','bi','tr','tp'],LO:['qu','ha','gl','qu','ca','ab','ha'],PUSH:['ch','sh','ch','tr','sh','tr','ch'],PULL:['ba','ba','sh','ba','bi','bi','tp'],LEG:['qu','ha','gl','qu','ca','ab','ha']};
+const DN={FBA:'تمام‌بدن A',FBB:'تمام‌بدن B',UP:'بالاتنه',LO:'پایین‌تنه',PUSH:'پوش (سینه، سرشانه، پشت‌بازو)',PULL:'پول (پشت، جلو‌بازو)',LEG:'پا و شکم'};
+function splitFor(n,lv){n=Math.max(1,Math.min(6,n||3));if(n===3&&lv===3)return['PUSH','PULL','LEG'];return{1:['FBA'],2:['FBA','FBB'],3:['FBA','FBB','FBA'],4:['UP','LO','UP','LO'],5:['PUSH','PULL','LEG','UP','LO'],6:['PUSH','PULL','LEG','PUSH','PULL','LEG']}[n]}
+function goalFit(ex,g){if(g==='str')return ex.comp&&ex.eq==='bb'?20:ex.comp?15:8;if(g==='hyp')return ex.comp?(ex.eq==='bw'?13:17):(['cb','ma','db'].includes(ex.eq)?16:12);if(g==='fat')return ex.comp?19:11;if(g==='end')return['bw','bd','cb'].includes(ex.eq)?18:12;return ex.comp?16:13}
+function prevPerf(id){const h=exHist(id);if(!h.length)return{s:6,t:'قبلاً اجرا نشده (تنوع)'};if(stagnant(h))return{s:5,t:'روند قبلی ثابت مانده'};if(h.length>=2&&h[h.length-1].e>=h[h.length-2].e*.995)return{s:10,t:'عملکرد قبلی روبه‌رشد/پایدار است'};return{s:7,t:'سابقه اجرا دارد'}}
+function scoreEx(ex,c,st){let s=25;const why=['عضله هدف: '+M[ex.pm]+(c.pri.includes(ex.pm)?' (اولویت‌دار)':'')];
+ const g=goalFit(ex,c.g);s+=g;why.push('تناسب با هدف '+GC[c.g].n+' ('+fa(g)+' از ۲۰)');
+ const d=ex.lv-c.lv;const l=d>0?6:d<0?14:15;s+=l;why.push('سطح: '+LV[ex.lv]+(d>0?' (کمی چالشی)':''));
+ s+=10;why.push('سازگار با تجهیزات: '+EQ[ex.eq]);
+ const pp=prevPerf(ex.id);s+=pp.s;why.push(pp.t);
+ const pat=st.pat.has(ex.pt)?3:10;s+=pat;if(pat===10)why.push('الگوی حرکتی جدید برای تعادل جلسه');
+ const fav=c.fav.some(t=>hit(ex,t));s+=fav?10:5;if(fav)why.push('جزو حرکات مورد علاقه');
+ s-=6*(st.used.get(ex.id)||0);if(/خلفی/.test(ex.fa)&&st.key!=='PULL')s-=8;
+ return{s:Math.max(0,Math.min(100,s)),why}}
+function buildPlan(p,opt={}){const c=ctxFor(p),gc=GC[c.g],n=Math.round(num(p.sessionsPerWeek))||3,mins=num(p.sessionMinutes)||60;
+ const maxEx=Math.max(4,Math.min(9,Math.round(mins/9)));const keys=opt.keys||splitFor(n,c.lv);const used=new Map();const assume=[];
+ if(c.assumed)assume.push('تجهیزات ثبت نشده بود؛ باشگاه کامل فرض شد.');if(!num(p.sessionsPerWeek))assume.push('تعداد جلسه هفتگی ثبت نشده بود؛ ۳ جلسه فرض شد.');if(!num(p.sessionMinutes))assume.push('مدت جلسه ثبت نشده بود؛ ۶۰ دقیقه فرض شد.');
+ if(c.flags.size)assume.push('بر اساس محدودیت‌های ثبت‌شده، حرکات پرریسک برای '+[...c.flags].map(f=>({k:'زانو',s:'شانه',b:'کمر',w:'مچ',e:'آرنج'}[f])).join('، ')+' حذف شدند.');
+ if((p.goals||[]).length>1)assume.push('هدف اول ('+gc.n+') مبنای تعیین تکرار و استراحت قرار گرفت.');
+ const days=keys.map((k,di)=>{let slots=SPL[k].slice();
+  c.pri.forEach(m=>{const i=slots.indexOf(m);if(i>=0&&slots.filter(x=>x===m).length<2)slots.splice(i+1,0,m);else if(i<0&&['fo','tp','ab','ca'].includes(m))slots.push(m)});
+  while(slots.length>maxEx){let idx=-1;for(let i=slots.length-1;i>0;i--){if(!c.pri.includes(slots[i])){idx=i;break}}if(idx<0)break;slots.splice(idx,1)}
+  const pat=new Set(),items=[];
+  slots.forEach(m=>{let cand=EXS.filter(e=>e.pm===m&&allowed(e,c)&&!items.some(x=>x.ex===e.id));
+   if(k==='PULL'&&m==='sh'){const r=cand.filter(e=>/خلفی/.test(e.fa));if(r.length)cand=r}
+   if(!cand.length)return;const st={pat,used,key:k};let best=null;cand.forEach(e=>{const r=scoreEx(e,c,st);if(!best||r.s>best.r.s)best={e,r}});
+   const e=best.e;pat.add(e.pt);used.set(e.id,(used.get(e.id)||0)+1);
+   const pr=c.pri.includes(m);const base=c.lv===3?(e.comp?4:3):c.lv===2?3:(e.comp?3:2);const rg=e.comp?gc.c:gc.i;
+   items.push({ex:e.id,sets:Math.min(5,base+(pr?1:0)),rmin:rg[0],rmax:rg[1],rest:e.comp?gc.rc:gc.ri,rir:gc.rir,tempo:TECH[e.pt].tempo,warm:false,w:'',note:'',why:best.r.why,conf:best.r.s});});
+  items.sort((a,b)=>(EXS[b.ex].comp?1:0)-(EXS[a.ex].comp?1:0));
+  const fc=items.find(x=>EXS[x.ex].comp);if(fc)fc.warm=true;
+  const est=()=>items.reduce((a,x)=>a+x.sets*(.75+x.rest/60),0)+(fc?5:0)+5;
+  let g=60;while(est()>mins*1.05&&g-->0){let j=-1;for(let i=items.length-1;i>=0;i--)if(items[i].sets>2){j=i;break}if(j<0)break;items[j].sets--}
+  return{name:'روز '+fa(di+1)+' — '+DN[k],key:k,items}});
+ return{id:uid('plan'),name:opt.name||('برنامه '+gc.n+' — '+fa(days.length)+' روزه'),goal:gc.n,weeks:8,start:today(),days,source:'local',assume,createdAt:new Date().toISOString()}}
+function alternatives(id,c){const e=EXS[id];return EXS.filter(x=>x.id!==id&&x.pm===e.pm&&allowed(x,c)).sort((a,b)=>((b.pt===e.pt)-(a.pt===e.pt))||((b.comp===e.comp)-(a.comp===e.comp))||(a.eq===e.eq)-(b.eq===e.eq)).slice(0,8)}
+function findItem(pl,id){if(!pl)return null;for(const d of pl.days)for(const it of d.items)if(it.ex===id)return it;return null}
+/* ===== تحلیل و بینش هوشمند ===== */
+function insights(p){const o=[],pl=activePlan(),c=ctxFor(p),gc=GC[c.g];
+ if(!pl)o.push({l:2,t:'برنامه فعالی نداری',m:'از بخش «مربی» یا «برنامه» یک برنامه متناسب با پروفایلت بساز. موتور هوشمند حرکات را با تجهیزات، سطح، هدف و محدودیت‌هایت فیلتر و امتیازدهی می‌کند و دلیل هر انتخاب را نشان می‌دهد.'});
+ if(!(p.height&&p.weight))o.push({l:1,t:'اطلاعات پروفایل ناقص است',m:'قد و وزن را ثبت کن تا ابزارهای کالری و ترکیب بدن دقیق‌تر شوند.'});
+ if(pl&&D.logs.length>=2){const per=num(p.sessionsPerWeek)||pl.days.length,done=D.logs.filter(l=>daysAgo(l.date)<28).length,r=done/(per*4);
+  if(r<.6)o.push({l:3,t:'پایبندی به برنامه ('+fa(Math.round(r*100))+'٪)',m:'در ۴ هفته اخیر '+fa(done)+' جلسه ثبت شده، از '+fa(per*4)+' جلسه هدف. اگر زمانت محدود است تعداد روزها یا مدت جلسه را کمتر کن؛ برنامه‌ای که اجرا شود از برنامه‌ی ایده‌آل بهتر است.'});
+  else if(r>=.9)o.push({l:1,t:'پایبندی عالی',m:'بیش از ۹۰٪ جلسات برنامه‌ریزی‌شده انجام شده است.'})}
+ const ids=[...new Set(D.logs.flatMap(l=>l.exs.map(x=>x.id)))];
+ ids.forEach(id=>{const e=EXS[id];if(!e)return;const h=exHist(id);if(h.length<2)return;const it=findItem(pl,id),top=it?it.rmax:(e.comp?10:15),L=h[h.length-1];
+  if(L.r>=top&&(L.rir==null||L.rir<=2)){const s=suggestW(id,{rmax:top});o.push({l:1,t:'آماده افزایش وزنه: '+e.fa,m:'آخرین جلسه '+fa(L.r)+' تکرار با '+fn(L.w)+' کیلو (به سقف بازه رسیدی). پیشنهاد: '+s.t+'.'})}
+  else if(stagnant(h)){const ra=recAvg();o.push({l:3,t:'احتمال توقف پیشرفت: '+e.fa,m:'قدرت تخمینی در ۳ جلسه اخیر افزایش نیافته. پیش از تعویض حرکت این‌ها را بررسی کن: ۱) تکنیک و دامنه حرکت ۲) حجم هفتگی همین عضله ۳) شدت (RIR نزدیک ۱–۲) ۴) استراحت کافی بین ست‌ها ۵) خواب و ریکاوری'+(ra!=null&&ra<3?' (امتیاز ریکاوری اخیرت پایین است؛ احتمالاً مهم‌ترین عامل).':'.')})}});
+ const ra=recAvg();if(ra!=null&&ra<2.8)o.push({l:3,t:'ریکاوری ضعیف',m:'میانگین امتیاز ریکاوری هفته اخیر '+fn(ra)+' از ۵ است. پیشنهاد: ۷ تا ۱۰ روز حجم را حدود ۴۰٪ کم کن (دیلود)، خواب را اولویت بده و بعد دوباره بالا ببر.'});
+ const first=D.logs.map(l=>l.date).sort()[0];if(first&&daysAgo(first)>=42){const w=new Set(D.logs.filter(l=>daysAgo(l.date)<42).map(l=>Math.floor(daysAgo(l.date)/7))).size;if(w>=6)o.push({l:2,t:'زمان بررسی هفته سبک',m:'۶ هفته پشت‌سر‌هم تمرین کرده‌ای. یک هفته با ۵۰ تا ۶۰٪ حجم می‌تواند خستگی انباشته را کم کند.'})}
+ const recent=D.logs.filter(l=>daysAgo(l.date)<7);
+ if(recent.length>=2){const v=volume(7);c.pri.forEach(m=>{if((v[m]||0)<8)o.push({l:2,t:'حجم کم برای عضله اولویت‌دار: '+M[m],m:'در ۷ روز اخیر حدود '+fn(v[m]||0)+' ست مؤثر ثبت شده. بازه عمومی تقریبی برای رشد ۸ تا ۲۰ ست هفتگی است؛ ۱ تا ۲ ست اضافه کن و روند را بسنج.'})});
+  let ps=0,pl2=0;recent.forEach(l=>l.exs.forEach(x=>{const e=EXS[x.id];if(!e)return;const n=x.sets.filter(s=>num(s.r)>0).length;if(e.pt==='hp'||e.pt==='vp')ps+=n;if(e.pt==='hr'||e.pt==='vr')pl2+=n}));
+  if(ps>0&&ps>pl2*1.5)o.push({l:2,t:'عدم تعادل پرس و کشش',m:'ست‌های پرس ('+fa(ps)+') بیش از کشش ('+fa(pl2)+') بوده. برای سلامت شانه، کشش (زیربغل/فیس‌پول) را برابر یا بیشتر کن.'})}
+ const mt=D.metrics.filter(x=>num(x.weight)).sort((a,b)=>a.date<b.date?-1:1);
+ if(mt.length>=2){const a=mt[0],b=mt[mt.length-1],wk=Math.max(1,(new Date(b.date)-new Date(a.date))/6048e5);if(wk>=2){const sl=(num(b.weight)-num(a.weight))/wk;
+  if(c.g==='fat'&&sl>=0)o.push({l:2,t:'روند وزن با هدف کاهش چربی هم‌خوان نیست',m:'تغییر وزن حدود '+fn(sl)+' کیلو در هفته. کالری مصرفی، گام روزانه و پایبندی را بررسی کن (تخمینی).'});
+  if(c.g==='hyp'&&sl<=0)o.push({l:2,t:'روند وزن با هدف افزایش حجم هم‌خوان نیست',m:'وزن تقریباً ثابت یا رو به کاهش است ('+fn(sl)+' کیلو در هفته). برای رشد معمولاً مازاد کالری ملایم لازم است (تخمینی).'})}}
+ if(!D.logs.length&&pl)o.push({l:1,t:'اولین جلسه را ثبت کن',m:'با ثبت وزنه و تکرار، مربی می‌تواند افزایش بار و رکوردهایت را تشخیص دهد.'});
+ return o.sort((a,b)=>b.l-a.l).slice(0,8)}
+function profileSummary(p){const c=ctxFor(p);return `نام: ${p.name}؛ جنسیت: ${p.gender||'-'}؛ سن: ${p.birthDate?new Date().getFullYear()-new Date(p.birthDate).getFullYear():'-'}؛ قد: ${p.height||'-'}؛ وزن: ${p.weight||'-'}؛ وزن هدف: ${p.targetWeight||'-'}؛ چربی: ${p.bodyFat||'-'}؛ سطح: ${LV[c.lv]}؛ سابقه: ${p.experience||'-'}؛ اهداف: ${(p.goals||[]).join('، ')||'-'}؛ عضلات اولویت‌دار: ${(p.musclePriorities||[]).join('، ')||'-'}؛ جلسه در هفته: ${p.sessionsPerWeek||'-'}؛ دقیقه: ${p.sessionMinutes||'-'}؛ روزها: ${(p.trainingDays||[]).join('، ')||'-'}؛ تجهیزات: ${(p.equipment||[]).join('، ')||'-'}؛ محدودیت‌ها: ${p.limitations||'-'}؛ علاقه: ${p.favoriteExercises||'-'}؛ نامطلوب: ${p.dislikedExercises||'-'}؛ یادداشت: ${p.notes||'-'}؛ رکوردها: ${p.records||'-'}`}
+/* ===== ذخیره‌سازی (IndexedDB با پشتیبان localStorage) ===== */
+const memLS={};const LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return memLS[k]??null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){memLS[k]=v}}};
+let db=null,useLS=false,profiles=[];
+const S=Object.assign({key:'',model:'claude-sonnet-5-5'},JSON.parse(LS.g('il_settings')||'{}'));
+const saveS=()=>LS.s('il_settings',JSON.stringify(S));
+const rq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+function openDB(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('no idb'));const q=indexedDB.open('ironLibraryDB',2);q.onupgradeneeded=()=>{const d=q.result;['profiles','data'].forEach(s=>{if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:'id'})})};q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+const st=(s,m='readonly')=>db.transaction(s,m).objectStore(s);
+async function sAll(s){if(useLS)return JSON.parse(LS.g('il_'+s)||'[]');return rq(st(s).getAll())}
+async function sPut(s,o){if(useLS){const a=await sAll(s),i=a.findIndex(x=>x.id===o.id);if(i>=0)a[i]=o;else a.push(o);LS.s('il_'+s,JSON.stringify(a));return}await rq(st(s,'readwrite').put(o))}
+async function sDel(s,id){if(useLS){LS.s('il_'+s,JSON.stringify((await sAll(s)).filter(x=>x.id!==id)));return}await rq(st(s,'readwrite').delete(id))}
+let svT=null;const saveD=()=>sPut('data',D).catch(e=>{console.error(e);toast('ذخیره‌سازی انجام نشد.')});
+const saveDLater=()=>{clearTimeout(svT);svT=setTimeout(saveD,400)};
+async function loadD(id){const all=await sAll('data');D=Object.assign({id,plans:[],logs:[],metrics:[],rec:[],chat:[],cardio:[],weekly:[],activePlan:null},all.find(x=>x.id===id)||{})}
+/* ===== وضعیت و ناوبری ===== */
+const $=s=>document.querySelector(s);
+let view='list',step=0,editingId=null,form=null,editPid=null,sess=null,libF={q:'',m:'',e:'',l:'',t:''},selM=null,chartEx=null,busy=false,tmrI=null,tmrEnd=0;
+const emptyForm=()=>({name:'',gender:'',birthDate:'',height:'',weight:'',targetWeight:'',bodyFat:'',measurements:{chest:'',waist:'',arm:'',thigh:''},startDate:'',experience:'',level:'',breaks:'',sessionsPerWeek:'',sessionMinutes:'',goals:[],musclePriorities:[],equipment:[],trainingDays:[],limitations:'',favoriteExercises:'',dislikedExercises:'',notes:'',records:''});
+form=emptyForm();
+const steps=['مشخصات شخصی','مشخصات بدنی','سابقه تمرینی','اهداف ورزشی','شرایط تمرین','ترجیحات و محدودیت‌ها'];
+function toast(m){const el=$('#toast');el.textContent=m;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2800)}
+function modal(h){$('#modal').innerHTML=`<div class="ov" onclick="if(event.target===this)closeModal()"><div class="sheet">${h}</div></div>`}
+function closeModal(){$('#modal').innerHTML=''}
+function go(v){view=v;render();window.scrollTo(0,0)}
+const NAV=[['home','🏠','خانه'],['lib','📚','حرکات'],['plan','🗓','برنامه'],['prog','📈','پیشرفت'],['coach','🤖','مربی'],['tools','🧮','ابزار']];
+const NAVMAP={pedit:'plan',sess:'plan',anat:'lib'};
+function render(){const inA=!!A&&view!=='list'&&view!=='wizard';
+ $('#nav').className='nav'+(inA&&view!=='sess'?' on':'');
+ $('#nav').innerHTML=NAV.map(([k,i,t])=>`<button class="${(NAVMAP[view]||view)===k?'on':''}" onclick="go('${k}')"><b>${i}</b>${t}</button>`).join('');
+ $('#topR').innerHTML=inA?`<button class="pill" onclick="leave()">👤 ${esc(A.name)} · تعویض</button>`:`<button class="pill" onclick="openSettings()">⚙ تنظیمات</button>`;
+ const V={list:vList,wizard:vWizard,home:vHome,lib:vLib,plan:vPlans,pedit:vPEdit,sess:vSess,prog:vProg,coach:vCoach,tools:vTools,anat:vAnat};
+ $('#app').innerHTML=V[view]()}
+function leave(){if(sess&&!confirm('جلسه در حال ثبت ذخیره نشده است. خارج می‌شوی؟'))return;sess=null;A=null;D=null;go('list')}
+const mutedP=t=>`<p class="mut">${t}</p>`;
+/* ===== لیست و ویزارد پروفایل ===== */
+function vList(){return `<section class="hero"><div class="eyebrow">فضای تمرین شخصی</div><h2>ورزشکار خودت را انتخاب کن</h2><p>برای هر ورزشکار یک پروفایل مستقل بساز تا برنامه‌ها، رکوردها و سوابق جداگانه نگهداری شوند.</p></section>
+<section class="panel"><div class="section-head"><h3>پروفایل‌های ذخیره‌شده</h3><span class="pill">${fa(profiles.length)} پروفایل</span></div>
+${profiles.length?`<div class="profile-list">${profiles.map(p=>`<article class="profile-card"><div class="avatar">${esc((p.name||'؟').trim().charAt(0))}</div><div class="profile-info"><strong>${esc(p.name)}</strong><small>${esc(p.level||'سطح ثبت نشده')} · ${p.weight?esc(p.weight)+' کیلوگرم':'وزن ثبت نشده'} · ${p.height?esc(p.height)+' سانتی‌متر':'قد ثبت نشده'}</small></div><div class="profile-actions"><button class="btn btn-primary btn-small" onclick="enter('${p.id}')">ورود</button><button class="btn btn-ghost btn-small" onclick="editProfile('${p.id}')">ویرایش</button></div></article>`).join('')}</div>`:`<div class="empty"><div class="empty-icon">＋</div><h3>هنوز پروفایلی نساخته‌ای</h3><p>اولین ورزشکار را اضافه کن. می‌توانی چندین پروفایل مستقل روی همین دستگاه داشته باشی.</p></div>`}
+<button class="btn btn-primary btn-block" style="margin-top:12px" onclick="startNew()">＋ ایجاد پروفایل جدید</button></section>
+<section class="panel"><div class="section-head"><h3>پشتیبان‌گیری</h3></div><div class="row"><button class="btn btn-secondary grow" onclick="exportAll()">⬇ دریافت پشتیبان</button><button class="btn btn-secondary grow" onclick="$('#imp').click()">⬆ بازیابی</button></div></section>
+${useLS?'<div class="notice warn">ذخیره‌سازی IndexedDB در دسترس نبود؛ از localStorage استفاده می‌شود که ظرفیت کمتری دارد. پشتیبان‌گیری را جدی بگیر.</div>':'<div class="notice">🔒 اطلاعات فقط در پایگاه داده محلی همین مرورگر ذخیره می‌شود.</div>'}`}
+function field(label,key,ph='',type='text',o={}){const val=o.value!==undefined?o.value:(key.split('.').reduce((a,k)=>a?.[k],form)??'');
+ return `<div class="field ${o.full?'full':''}"><label>${label}${o.optional?' <em>(اختیاری)</em>':''}</label>${type==='select'?`<select data-key="${key}"><option value="">انتخاب کنید</option>${o.options.map(x=>`<option value="${esc(x)}" ${String(val)===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`:`<input data-key="${key}" type="${type}" value="${esc(val)}" placeholder="${esc(ph)}" ${o.min!==undefined?`min="${o.min}"`:''} ${o.max!==undefined?`max="${o.max}"`:''} ${o.step?`step="${o.step}"`:''}>`}</div>`}
+function choices(title,key,items,sel=[]){return `<div class="field full"><label>${title}</label><div class="choice-grid">${items.map(i=>`<label class="choice"><input type="checkbox" data-choice="${key}" value="${esc(i)}" ${sel.includes(i)?'checked':''}><span>${esc(i)}</span></label>`).join('')}</div></div>`}
+function vWizard(){const pct=Math.round((step+1)/6*100);let b='';
+ if(step===0)b=`<div class="fields">${field('نام ورزشکار *','name','مثلاً علی رضایی','text',{full:true})}${field('جنسیت','gender','','select',{options:['مرد','زن','ثبت نمی‌کنم'],optional:true})}${field('تاریخ تولد','birthDate','','date',{optional:true})}</div>`;
+ if(step===1)b=`<div class="fields">${field('قد (سانتی‌متر)','height','۱۷۸','number',{min:50,max:250,optional:true})}${field('وزن فعلی (کیلوگرم)','weight','۸۰','number',{min:20,max:400,step:'0.1',optional:true})}${field('وزن هدف (کیلوگرم)','targetWeight','۸۵','number',{min:20,max:400,step:'0.1',optional:true})}${field('درصد چربی بدن','bodyFat','۱۵','number',{min:1,max:70,step:'0.1',optional:true})}<div class="field full"><label>اندازه‌های بدن (سانتی‌متر) <em>اختیاری</em></label><div class="fields">${field('دور سینه','measurements.chest','۱۰۲','number',{min:0})}${field('دور کمر','measurements.waist','۸۰','number',{min:0})}${field('دور بازو','measurements.arm','۳۸','number',{min:0})}${field('دور ران','measurements.thigh','۵۸','number',{min:0})}</div></div></div>`;
+ if(step===2)b=`<div class="fields">${field('شروع بدنسازی','startDate','','date',{optional:true})}${field('سابقه تمرینی','experience','','select',{options:['کمتر از ۶ ماه','۶ تا ۱۲ ماه','۱ تا ۲ سال','۲ تا ۵ سال','بیشتر از ۵ سال'],optional:true})}${field('سطح فعلی','level','','select',{options:['مبتدی','متوسط','پیشرفته'],optional:true})}${field('وقفه تمرینی قابل توجه','breaks','','select',{options:['نداشته‌ام','کمتر از ۱ ماه','۱ تا ۳ ماه','۳ تا ۶ ماه','بیشتر از ۶ ماه'],optional:true})}<div class="field full"><label>رکوردها و سابقه عملکرد</label><textarea data-key="records" placeholder="مثلاً رکورد پرس سینه، اسکوات یا سایر اطلاعات مفید...">${esc(form.records)}</textarea></div></div>`;
+ if(step===3)b=`<div class="fields">${choices('اهداف اصلی تمرین (اولی مبنای برنامه است)','goals',['افزایش حجم عضلانی','افزایش قدرت','کاهش چربی','افزایش حجم با حداقل چربی','بهبود تناسب اندام','افزایش استقامت'],form.goals)}${choices('اولویت عضلات','musclePriorities',['سینه','پشت و زیربغل','سرشانه','جلو بازو','پشت بازو','ساعد','چهارسر ران','همسترینگ','باسن','ساق','شکم','کول'],form.musclePriorities)}</div>`;
+ if(step===4)b=`<div class="fields">${field('تعداد جلسات در هفته','sessionsPerWeek','','select',{options:['1','2','3','4','5','6'],optional:true})}${field('مدت هر جلسه (دقیقه)','sessionMinutes','۷۰','number',{min:10,max:300,optional:true})}${choices('روزهای قابل تمرین','trainingDays',['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'],form.trainingDays)}${choices('تجهیزات در دسترس','equipment',['باشگاه کامل','دمبل','هالتر','سیم‌کش','دستگاه‌ها','کش مقاومتی','وزن بدن'],form.equipment)}</div>`;
+ if(step===5)b=`<div class="fields">${field('حرکات مورد علاقه','favoriteExercises','نام حرکات را با ویرگول جدا کن','text',{full:true,optional:true})}${field('حرکات نامطلوب (از برنامه حذف می‌شوند)','dislikedExercises','نام حرکات را با ویرگول جدا کن','text',{full:true,optional:true})}<div class="field full"><label>محدودیت‌ها یا آسیب‌دیدگی <em>اختیاری</em></label><textarea data-key="limitations" placeholder="مثلاً: درد زانو، دیسک کمر، درد شانه راست... (کلیدواژه‌های زانو، شانه، کمر، مچ، آرنج به‌عنوان فیلتر ایمنی استفاده می‌شوند)">${esc(form.limitations)}</textarea></div><div class="field full"><label>یادداشت تکمیلی <em>اختیاری</em></label><textarea data-key="notes" placeholder="اطلاعات تکمیلی...">${esc(form.notes)}</textarea></div></div><div class="notice">در صورت وجود درد یا آسیب، پیشنهاد نرم‌افزار جایگزین ارزیابی پزشک یا فیزیوتراپیست نیست.</div>`;
+ return `<section class="panel"><div class="section-head"><span class="eyebrow">${editingId?'ویرایش ورزشکار':'پروفایل جدید'}</span><button class="btn btn-ghost btn-small" onclick="cancelWizard()">انصراف</button></div><div class="progress-wrap"><div class="progress-meta"><span>مرحله ${fa(step+1)} از ۶ · ${steps[step]}</span><span>${fa(pct)}٪</span></div><div class="progress">${steps.map((_,i)=>`<span class="${i<=step?'done':''}"></span>`).join('')}</div></div><h2 class="form-title">${steps[step]}</h2>${b}<div class="nav-buttons">${step>0?'<button class="btn btn-secondary" onclick="prevStep()">مرحله قبل</button>':''}<button class="btn btn-primary" onclick="nextStep()">${step===5?(editingId?'ذخیره تغییرات':'ساخت پروفایل'):'مرحله بعد ←'}</button></div></section>`}
+function readForm(){document.querySelectorAll('[data-key]').forEach(el=>{const k=el.dataset.key;let v=el.value;if(el.type==='number'&&v!=='')v=Number(v);if(k.includes('.')){const[a,b]=k.split('.');form[a][b]=v}else form[k]=v});
+ document.querySelectorAll('[data-choice]').forEach(el=>{const k=el.dataset.choice;if(el.checked&&!form[k].includes(el.value))form[k].push(el.value);if(!el.checked)form[k]=form[k].filter(x=>x!==el.value)})}
+function startNew(){form=emptyForm();step=0;editingId=null;go('wizard')}
+function editProfile(id){const p=profiles.find(x=>x.id===id);if(!p)return;form=Object.assign(emptyForm(),structuredClone(p));form.measurements=Object.assign({chest:'',waist:'',arm:'',thigh:''},form.measurements);step=0;editingId=id;go('wizard')}
+function cancelWizard(){if(confirm('تغییرات ذخیره‌نشده از بین می‌روند. ادامه می‌دهی؟')){editingId=null;go(A?'home':'list')}}
+function prevStep(){readForm();step=Math.max(0,step-1);render();window.scrollTo(0,0)}
+async function nextStep(){readForm();if(step===0&&!form.name.trim()){toast('لطفاً نام ورزشکار را وارد کن.');return}
+ if(step<5){step++;render();window.scrollTo(0,0);return}
+ const now=new Date().toISOString(),old=profiles.find(x=>x.id===editingId);
+ const p={...form,id:editingId||uid('athlete'),createdAt:old?.createdAt||now,updatedAt:now};
+ try{await sPut('profiles',p);profiles=await sAll('profiles');if(A&&A.id===p.id)A=p;editingId=null;toast('پروفایل ذخیره شد.');go(A?'home':'list')}catch(e){console.error(e);toast('ذخیره‌سازی انجام نشد.')}}
+async function enter(id){A=profiles.find(p=>p.id===id);await loadD(id);autoWeekly();go('home')}
+/* ===== داشبورد ===== */
+function nextDay(pl){if(!pl)return 0;const l=D.logs.filter(x=>x.planId===pl.id).sort((a,b)=>a.date<b.date?-1:1).pop();return l?(l.di+1)%pl.days.length:0}
+function vHome(){const p=A,pl=activePlan(),ins=insights(p),wk=D.logs.filter(l=>daysAgo(l.date)<7).length,nd=nextDay(pl),dd=pl&&pl.days[nd],tr=D.rec.find(r=>r.date===today());
+ const sel=(id,t)=>`<div class="field"><label>${t}</label><select id="${id}">${[1,2,3,4,5].map(i=>`<option value="${i}" ${tr&&num(tr[id.slice(2)])===i?'selected':''}>${fa(i)}</option>`).join('')}</select></div>`;
+ return `<section class="hero"><div class="eyebrow">داشبورد ورزشکار</div><h2>سلام ${esc(p.name)} 👋</h2><p>${pl?'برنامه فعال: '+esc(pl.name):'هنوز برنامه فعالی نداری.'}</p></section>
+<div class="detail-grid"><div class="metric"><small>جلسات ۷ روز اخیر</small><strong>${fa(wk)}</strong></div><div class="metric"><small>کل جلسات</small><strong>${fa(D.logs.length)}</strong></div><div class="metric"><small>وزن فعلی</small><strong>${p.weight?fa(p.weight)+' kg':'—'}</strong></div><div class="metric"><small>سطح / هدف</small><strong style="font-size:13px">${LV[lvKey(p)]} · ${GC[goalKey(p)].n}</strong></div></div>
+<section class="panel"><div class="section-head"><h3>جلسه بعدی</h3></div>${dd?`<div class="ex"><strong>${esc(dd.name)}</strong><div class="mut sm">${fa(dd.items.length)} حرکت · حدود ${fa(dd.items.reduce((a,x)=>a+x.sets,0))} ست</div></div><button class="btn btn-primary btn-block" onclick="startSess('${pl.id}',${nd})">▶ شروع جلسه تمرین</button>`:`<p class="mut">یک برنامه بساز تا اینجا جلسه بعدی نمایش داده شود.</p><button class="btn btn-primary btn-block" onclick="quickGen()">🤖 ساخت برنامه با مربی هوشمند</button>`}</section>
+<section class="panel"><div class="section-head"><h3>چک‌این ریکاوری امروز</h3>${tr?'<span class="tag g">ثبت شد</span>':''}</div><div class="fields">${sel('rcsleep','کیفیت خواب (۵ عالی)')}${sel('rcenergy','انرژی (۵ زیاد)')}${sel('rcsore','کوفتگی (۵ شدید)')}${sel('rcstress','استرس (۵ زیاد)')}</div><button class="btn btn-secondary btn-block" style="margin-top:10px" onclick="saveRec()">ثبت چک‌این</button></section>
+<section class="panel"><div class="section-head"><h3>تحلیل مربی هوشمند</h3><button class="btn btn-ghost btn-small" onclick="go('coach')">همه</button></div>${ins.length?ins.slice(0,3).map(insHTML).join(''):mutedP('فعلاً نکته‌ای نیست؛ جلسات بیشتری ثبت کن.')}</section>
+<div class="nav-buttons"><button class="btn btn-secondary" onclick="editProfile('${p.id}')">ویرایش پروفایل</button><button class="btn btn-secondary" onclick="openSettings()">⚙ تنظیمات و پشتیبان</button></div>`}
+const insHTML=i=>`<div class="ex"><div class="row"><strong class="grow" style="font-size:13px">${esc(i.t)}</strong><span class="tag ${i.l>=3?'r':i.l===1?'g':''}">${i.l>=3?'توجه':i.l===1?'مثبت':'پیشنهاد'}</span></div><div class="mut sm">${esc(i.m)}</div></div>`;
+function saveRec(){const g=k=>num($('#rc'+k).value);D.rec=D.rec.filter(r=>r.date!==today());D.rec.push({date:today(),sleep:g('sleep'),energy:g('energy'),sore:g('sore'),stress:g('stress')});saveD();toast('چک‌این ثبت شد.');render()}
+function quickGen(){const pl=buildPlan(A);D.plans.push(pl);D.activePlan=pl.id;saveD();toast('برنامه ساخته و فعال شد.');editPid=pl.id;go('pedit')}
+/* ===== کتابخانه حرکات ===== */
+function libFiltered(){const q=nn(libF.q);return EXS.filter(e=>(!libF.m||e.pm===libF.m||e.sec.includes(libF.m)&&false)&&(!libF.e||e.eq===libF.e)&&(!libF.l||e.lv===+libF.l)&&(!libF.t||(libF.t==='c')===e.comp)&&(!q||nn(e.fa).includes(q)||e.en.toLowerCase().includes(libF.q.toLowerCase())))}
+function libListHTML(){const l=libFiltered();return `<div class="mut sm" style="margin-bottom:8px">${fa(l.length)} حرکت از ${fa(EXS.length)}</div>`+l.map(e=>`<div class="ex tap" onclick="showEx(${e.id})"><div class="row">${ring(e,40)}<strong class="grow" style="font-size:13px">${esc(e.fa)}</strong><span class="tag ${e.lv===1?'g':e.lv===3?'r':''}">${LV[e.lv]}</span></div><div class="mut sm" style="direction:ltr;text-align:right">${esc(e.en)}</div><div><span class="tag g">${M[e.pm]}</span><span class="tag g">${zoneOf(e)}</span><span class="tag">${EQ[e.eq]}</span><span class="tag">${e.comp?'ترکیبی':e.pt==='cr'?'میان‌تنه':'تک‌مفصلی'}</span></div></div>`).join('')||mutedP('حرکتی پیدا نشد.')}
+function libSet(k,v){libF[k]=v;$('#libList').innerHTML=libListHTML()}
+function vLib(){const so=(o,k)=>Object.entries(o).map(([a,b])=>`<option value="${a}" ${String(libF[k])===a?'selected':''}>${b}</option>`).join('');
+ return `<section class="hero"><div class="eyebrow">کتابخانه حرکات</div><h2>${fa(EXS.length)} حرکت تخصصی</h2></section><section class="panel"><div class="fields"><div class="field full"><input id="lq" placeholder="جست‌وجوی نام فارسی یا انگلیسی..." value="${esc(libF.q)}" oninput="libSet('q',this.value)"></div>
+<div class="field"><select onchange="libSet('m',this.value)"><option value="">همه عضلات</option>${so(M,'m')}</select></div><div class="field"><select onchange="libSet('e',this.value)"><option value="">همه تجهیزات</option>${so(EQ,'e')}</select></div><div class="field"><select onchange="libSet('l',this.value)"><option value="">همه سطوح</option>${so(LV,'l')}</select></div><div class="field"><select onchange="libSet('t',this.value)"><option value="">همه انواع</option><option value="c" ${libF.t==='c'?'selected':''}>ترکیبی</option><option value="i" ${libF.t==='i'?'selected':''}>تک‌مفصلی/میان‌تنه</option></select></div></div><button class="btn btn-ghost btn-block btn-small" style="margin-top:10px" onclick="go('anat')">🫀 نقشه عضلات بدن</button></section><div id="libList">${libListHTML()}</div>`}
+function showEx(id){const e=EXS[id],t=TECH[e.pt],c=ctxFor(A),g=GC[c.g],h=exHist(id),rp=e.comp?g.c:g.i,rest=e.comp?g.rc:g.ri,alts=alternatives(id,c),risk=[...e.fl].map(f=>({k:'زانو',s:'شانه',b:'کمر',w:'مچ',e:'آرنج'}[f]));
+ const L=h[h.length-1];
+ modal(`<div class="section-head"><div><h3 style="margin:0;font-size:17px">${esc(e.fa)}</h3><div class="mut sm" style="direction:ltr;text-align:right">${esc(e.en)}</div></div><button class="ib" onclick="closeModal()">✕</button></div>
+<div><span class="tag g">${M[e.pm]}</span><span class="tag">${LV[e.lv]}</span><span class="tag">${EQ[e.eq]}</span><span class="tag">${e.comp?'ترکیبی':e.pt==='cr'?'میان‌تنه':'تک‌مفصلی'}</span><span class="tag">${PT[e.pt]}</span>${risk.length?`<span class="tag r">دقت: ${risk.join('، ')}</span>`:''}</div>
+<h4>سهم فشار روی هر بخش عضله (تقریبی)</h4>${distHTML(e)}<div class="mut sm" style="margin-top:6px">تثبیت‌کننده‌ها: ${t.stab}</div>
+<h4>مشخصات اجرایی</h4><div class="detail-row"><span>مفاصل درگیر</span><strong>${t.j}</strong></div><div class="detail-row"><span>دامنه حرکت</span><strong style="max-width:62%">${t.rom}</strong></div><div class="detail-row"><span>وضعیت بدن/دست و پا</span><strong style="max-width:62%">${t.pos}</strong></div><div class="detail-row"><span>نوع مقاومت</span><strong>${EQ[e.eq]}</strong></div>
+<h4>آموزش اجرا</h4>${e.tip?`<div class="notice">💡 ${esc(e.tip)}</div>`:''}<div class="mut">شروع: ${t.st}</div><ol class="l">${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol><div class="mut sm">تنفس: ${t.br} · تمپو (پایین‌رفتن-مکث-بالا‌رفتن-مکث): ${t.tempo}</div>
+<h4>اشتباهات رایج</h4><ul class="l">${t.err.map(s=>`<li>${s}</li>`).join('')}</ul><h4>ایمنی و احتیاط</h4><div class="notice warn">${t.safe}</div>
+<h4>پیشنهاد برنامه‌ریزی (${g.n})</h4><div class="detail-row"><span>ست × تکرار</span><strong>${fa(e.comp?3:3)} × ${fa(rp[0])}–${fa(rp[1])}</strong></div><div class="detail-row"><span>استراحت</span><strong>${fa(Math.round(rest/60*10)/10)} دقیقه</strong></div><div class="detail-row"><span>شدت</span><strong>RIR ${fa(g.rir)} (حدود ${fa(g.rir)} تکرار تا ناتوانی)</strong></div>
+${L?`<div class="notice info">آخرین عملکرد: ${fn(L.w)} کیلو × ${fa(L.r)} (${fd(L.date)}) · e1RM تقریبی ${fn(L.e)}</div>`:''}
+<h4>جایگزین‌ها</h4>${alts.length?alts.map(a=>`<span class="tag" style="cursor:pointer" onclick="showEx(${a.id})">${esc(a.fa)}</span>`).join(''):mutedP('جایگزینی با تجهیزات و محدودیت‌های فعلی یافت نشد.')}
+<div class="nav-buttons"><button class="btn btn-secondary" onclick="closeModal();selM='${e.pm}';go('anat')">نقشه عضله</button><button class="btn btn-primary" onclick="addToPlan(${id})">＋ افزودن به برنامه</button></div>`)}
+/* ===== برنامه ===== */
+function newItem(id){const e=EXS[id],g=GC[goalKey(A)],r=e.comp?g.c:g.i;return{ex:id,sets:3,rmin:r[0],rmax:r[1],rest:e.comp?g.rc:g.ri,rir:g.rir,tempo:TECH[e.pt].tempo,warm:false,w:'',note:'',why:['افزوده‌شده دستی'],conf:null}}
+function manualPlan(){const pl={id:uid('plan'),name:'برنامه من',goal:GC[goalKey(A)].n,weeks:8,days:[{name:'روز ۱',key:'',items:[]}],source:'manual',assume:[],createdAt:new Date().toISOString()};D.plans.push(pl);D.activePlan=D.activePlan||pl.id;saveD();return pl}
+function addToPlan(id){let pl=activePlan();if(!pl){if(!confirm('برنامه فعالی نیست. یک برنامه دستی ساخته شود؟'))return;pl=manualPlan()}
+ modal(`<div class="section-head"><h3>افزودن «${esc(EXS[id].fa)}» به کدام روز؟</h3><button class="ib" onclick="closeModal()">✕</button></div><p class="mut sm">برنامه: ${esc(pl.name)}</p>${pl.days.map((d,i)=>`<button class="btn btn-secondary btn-block" style="margin-bottom:8px" onclick="addTo('${pl.id}',${i},${id})">${esc(d.name)}</button>`).join('')}`)}
+function addTo(pid,di,id){const pl=D.plans.find(p=>p.id===pid);pl.days[di].items.push(newItem(id));saveD();closeModal();toast('اضافه شد.');if(view==='pedit')render()}
+function vPlans(){const ap=D.activePlan;return `<section class="hero"><div class="eyebrow">برنامه‌ریز تمرینی</div><h2>برنامه‌های من</h2></section>
+<section class="panel"><div class="section-head"><h3>ساخت برنامه</h3></div><button class="btn btn-primary btn-block" onclick="quickGen()">🤖 مربی هوشمند (آفلاین، قابل‌توضیح)</button><button class="btn btn-secondary btn-block" style="margin-top:8px" onclick="genPlanAI()" ${busy?'disabled':''}>✨ ساخت با هوش مصنوعی (Claude)</button><button class="btn btn-ghost btn-block" style="margin-top:8px" onclick="const p=manualPlan();editPid=p.id;go('pedit')">＋ برنامه دستی خالی</button></section>
+${D.plans.length?D.plans.map(p=>`<section class="panel"><div class="section-head"><div><h3>${esc(p.name)}</h3><div class="mut sm">${fa(p.days.length)} روز · ${fa(p.days.reduce((a,d)=>a+d.items.length,0))} حرکت · ${p.source==='ai'?'هوش مصنوعی':p.source==='manual'?'دستی':'مربی هوشمند'}</div></div>${p.id===ap?'<span class="tag g">فعال</span>':''}</div><div class="row" style="flex-wrap:wrap"><button class="btn btn-primary btn-small" onclick="editPid='${p.id}';go('pedit')">باز کردن</button>${p.id!==ap?`<button class="btn btn-secondary btn-small" onclick="setActive('${p.id}')">فعال‌سازی</button>`:''}<button class="btn btn-secondary btn-small" onclick="copyPlan('${p.id}')">کپی</button><button class="btn btn-danger btn-small" onclick="delPlan('${p.id}')">حذف</button></div></section>`).join(''):`<div class="empty"><div class="empty-icon">🗓</div><h3>برنامه‌ای نداری</h3><p>با مربی هوشمند یا هوش مصنوعی یک برنامه بساز.</p></div>`}`}
+function setActive(id){D.activePlan=id;saveD();toast('برنامه فعال شد.');render()}
+function copyPlan(id){const p=structuredClone(D.plans.find(x=>x.id===id));p.id=uid('plan');p.name+=' (کپی)';D.plans.push(p);saveD();render();toast('کپی شد.')}
+function delPlan(id){if(!confirm('برنامه حذف شود؟'))return;D.plans=D.plans.filter(p=>p.id!==id);if(D.activePlan===id)D.activePlan=D.plans[0]?.id||null;saveD();render()}
+const curPlan=()=>D.plans.find(p=>p.id===editPid);
+function vPEdit(){const pl=curPlan();if(!pl){view='plan';return vPlans()}const pv=planVol(pl);
+ return `<section class="panel"><div class="section-head"><button class="btn btn-ghost btn-small" onclick="go('plan')">← برنامه‌ها</button>${pl.id===D.activePlan?'<span class="tag g">فعال</span>':`<button class="btn btn-secondary btn-small" onclick="setActive('${pl.id}')">فعال‌سازی</button>`}</div><div class="fields"><div class="field full"><label>نام برنامه</label><input value="${esc(pl.name)}" oninput="curPlan().name=this.value;saveDLater()"></div><div class="field"><label>مدت (هفته)</label><input type="number" value="${pl.weeks}" oninput="curPlan().weeks=num(this.value);saveDLater()"></div><div class="field"><label>هدف</label><input value="${esc(pl.goal)}" oninput="curPlan().goal=this.value;saveDLater()"></div></div>${(pl.assume||[]).map(a=>`<div class="notice info">${esc(a)}</div>`).join('')}</section>
+${pl.days.map((d,di)=>`<section class="panel"><div class="section-head"><input value="${esc(d.name)}" style="max-width:62%" oninput="curPlan().days[${di}].name=this.value;saveDLater()"><div class="row"><button class="ib" title="کپی روز" onclick="copyDay(${di})">⧉</button><button class="ib" title="حذف روز" onclick="delDay(${di})">🗑</button></div></div>
+${d.items.map((it,j)=>{const e=EXS[it.ex];return `<div class="ex"><div class="row">${ring(e,30)}<strong class="grow" style="font-size:13px">${esc(e.fa)}</strong><button class="ib" onclick="mvItem(${di},${j},-1)">↑</button><button class="ib" onclick="mvItem(${di},${j},1)">↓</button><button class="ib" title="جایگزینی" onclick="openAlt(${di},${j})">⇄</button><button class="ib" title="چرا؟" onclick="whyItem(${di},${j})">؟</button><button class="ib" onclick="rmItem(${di},${j})">✕</button></div>
+<div class="g3" style="margin-top:8px">${[['sets','ست'],['rmin','تکرار از'],['rmax','تکرار تا'],['rest','استراحت (ث)'],['rir','RIR'],['w','وزنه (kg)']].map(([k,l])=>`<div><label>${l}</label><input inputmode="decimal" value="${esc(it[k])}" oninput="upd(${di},${j},'${k}',this.value)"></div>`).join('')}</div>
+<div class="row" style="margin-top:7px"><input placeholder="تمپو" style="max-width:90px;text-align:center" value="${esc(it.tempo)}" oninput="upd(${di},${j},'tempo',this.value)"><input placeholder="سوپرست A/B" style="max-width:80px;text-align:center" value="${esc(it.ss||'')}" oninput="upd(${di},${j},'ss',this.value)"><input placeholder="توضیح اختصاصی" value="${esc(it.note)}" oninput="upd(${di},${j},'note',this.value)"></div>${it.warm?'<div class="mut sm" style="margin-top:5px">🔥 ۲ ست گرم‌کردنی (حدود ۵۰٪ و ۷۵٪ وزن کاری) پیش از ست اصلی</div>':''}</div>`}).join('')||mutedP('هنوز حرکتی ندارد.')}
+<button class="btn btn-secondary btn-block btn-small" onclick="openPicker(${di})">＋ افزودن حرکت</button><button class="btn btn-primary btn-block btn-small" style="margin-top:8px" onclick="startSess('${pl.id}',${di})">▶ شروع این روز</button></section>`).join('')}
+<button class="btn btn-ghost btn-block" onclick="addDay()">＋ افزودن روز</button>
+<section class="panel" style="margin-top:14px"><div class="section-head"><h3>حجم هفتگی تقریبی (ست)</h3></div>${Object.keys(M).map(m=>`<div class="row sm" style="margin-bottom:6px"><span style="width:90px">${M[m]}</span><div class="bar grow"><i style="width:${Math.min(100,(pv[m]||0)/20*100)}%"></i></div><span style="width:30px;text-align:left">${fn(pv[m]||0)}</span></div>`).join('')}<div class="mut sm">ست غیرمستقیم (ثانویه) نیم‌ست حساب شده؛ ضرایب تقریبی‌اند، نه اندازه‌گیری دقیق فعالیت عضله.</div></section>`}
+function upd(di,j,k,v){const it=curPlan().days[di].items[j];it[k]=['tempo','note','ss'].includes(k)?v:(k==='w'?v:num(v));saveDLater()}
+function mvItem(di,j,d){const a=curPlan().days[di].items,k=j+d;if(k<0||k>=a.length)return;[a[j],a[k]]=[a[k],a[j]];saveD();render()}
+function rmItem(di,j){curPlan().days[di].items.splice(j,1);saveD();render()}
+function copyDay(di){const pl=curPlan(),d=structuredClone(pl.days[di]);d.name+=' (کپی)';pl.days.splice(di+1,0,d);saveD();render()}
+function delDay(di){const pl=curPlan();if(pl.days.length<2||!confirm('این روز حذف شود؟'))return;pl.days.splice(di,1);saveD();render()}
+function addDay(){const pl=curPlan();pl.days.push({name:'روز '+fa(pl.days.length+1),key:'',items:[]});saveD();render()}
+function whyItem(di,j){const it=curPlan().days[di].items[j];modal(`<div class="section-head"><h3>چرا ${esc(EXS[it.ex].fa)}؟</h3><button class="ib" onclick="closeModal()">✕</button></div><ul class="l">${(it.why||[]).map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${it.conf!=null?`<div class="notice info">امتیاز کل: ${fa(it.conf)} از ۱۰۰ · اطمینان ${it.conf>=80?'بالا':it.conf>=65?'متوسط':'پایین'}</div>`:''}<button class="btn btn-secondary btn-block" onclick="showEx(${it.ex})">مشاهده پرونده حرکت</button>`)}
+function openAlt(di,j){const it=curPlan().days[di].items[j],a=alternatives(it.ex,ctxFor(A));modal(`<div class="section-head"><h3>جایگزین برای ${esc(EXS[it.ex].fa)}</h3><button class="ib" onclick="closeModal()">✕</button></div>${a.map(x=>`<div class="ex tap" onclick="swap(${di},${j},${x.id})"><strong style="font-size:13px">${esc(x.fa)}</strong><div><span class="tag">${EQ[x.eq]}</span><span class="tag">${LV[x.lv]}</span><span class="tag">${PT[x.pt]}</span></div></div>`).join('')||mutedP('جایگزینی مناسب با تجهیزات و محدودیت‌های فعلی پیدا نشد.')}`)}
+function swap(di,j,id){const it=curPlan().days[di].items[j];it.ex=id;it.tempo=TECH[EXS[id].pt].tempo;it.why=['جایگزین‌شده دستی'];it.conf=null;saveD();closeModal();render()}
+let pkDi=0;
+function openPicker(di){pkDi=di;modal(`<div class="section-head"><h3>افزودن حرکت</h3><button class="ib" onclick="closeModal()">✕</button></div><div class="row"><input id="pq" placeholder="جست‌وجو..." oninput="pkList()"><select id="pm" onchange="pkList()" style="max-width:130px"><option value="">همه عضلات</option>${Object.entries(M).map(([a,b])=>`<option value="${a}">${b}</option>`).join('')}</select></div><div id="pkl" style="margin-top:10px"></div>`);pkList()}
+function pkList(){const q=nn($('#pq').value),m=$('#pm').value;$('#pkl').innerHTML=EXS.filter(e=>(!m||e.pm===m)&&(!q||nn(e.fa).includes(q)||e.en.toLowerCase().includes($('#pq').value.toLowerCase()))).slice(0,50).map(e=>`<div class="ex tap" onclick="addTo('${editPid}',${pkDi},${e.id})"><strong style="font-size:13px">${esc(e.fa)}</strong> <span class="tag g">${M[e.pm]}</span><span class="tag">${EQ[e.eq]}</span></div>`).join('')}
+/* ===== ثبت جلسه ===== */
+function startSess(pid,di){if(sess&&!confirm('جلسه قبلی ذخیره نشده است. جایگزین شود؟'))return;const pl=D.plans.find(p=>p.id===pid),d=pl.days[di];if(!d.items.length){toast('این روز حرکتی ندارد.');return}
+ sess={planId:pid,di,name:d.name,t0:Date.now(),mlabel:mesoLabel(pl),notes:'',exs:d.items.map(it0=>{const it=effItem(pl,it0);const s=suggestW(it.ex,it),h=exHist(it.ex);return{id:it.ex,it,sug:s,last:h[h.length-1]||null,note:'',sets:Array.from({length:it.sets},()=>({w:s?String(s.w):(it.w||''),r:'',rir:'',done:false}))}})};go('sess')}
+function vSess(){if(!sess){view='home';return vHome()}
+ return `<section class="hero"><div class="eyebrow">در حال تمرین</div><h2>${esc(sess.name)}</h2>${sess.mlabel?`<p>${esc(sess.mlabel)}</p>`:''}</section>${sess.exs.map((x,i)=>{const e=EXS[x.id],it=x.it;return `<section class="panel"><div class="section-head"><h3 style="font-size:14px">${it.ss?'<span class="tag g">سوپرست '+esc(it.ss)+'</span> ':''}${esc(e.fa)}</h3><button class="ib" onclick="showEx(${x.id})">ℹ</button></div><div class="mut sm">هدف: ${fa(it.sets)} ست × ${fa(it.rmin)}–${fa(it.rmax)} · استراحت ${fa(it.rest)} ثانیه · RIR ${fa(it.rir)} · تمپو ${esc(it.tempo)}</div>${x.last?`<div class="mut sm">قبلی: ${fn(x.last.w)} کیلو × ${fa(x.last.r)}${x.sug?' · پیشنهاد: '+x.sug.t:''}</div>`:'<div class="mut sm">اولین بار؛ با وزنه‌ای شروع کن که RIR حدود ۲–۳ بماند.</div>'}${it.warm?'<div class="mut sm">🔥 ۲ ست گرم‌کردنی را جدا انجام بده (ثبت لازم نیست)</div>':''}
+<div class="setrow mut" style="margin-top:8px"><span>نوع</span><span>وزنه</span><span>تکرار</span><span>RIR</span><span>✓</span><span></span></div>
+${x.sets.map((s,j)=>`<div class="setrow"><button class="ib" onclick="cycT(${i},${j})" style="width:22px;height:30px;font-size:10px">${{n:fa(j+1),w:'گ',d:'د'}[s.t||'n']}</button><input inputmode="decimal" value="${esc(s.w)}" oninput="sess.exs[${i}].sets[${j}].w=this.value"><input inputmode="numeric" value="${esc(s.r)}" oninput="sess.exs[${i}].sets[${j}].r=this.value"><input inputmode="numeric" value="${esc(s.rir)}" oninput="sess.exs[${i}].sets[${j}].rir=this.value"><button class="ck ${s.done?'on':''}" onclick="togSet(${i},${j})">✓</button><button class="ib" onclick="sess.exs[${i}].sets.splice(${j},1);render()">✕</button></div>`).join('')}
+<button class="btn btn-ghost btn-small" onclick="sess.exs[${i}].sets.push({w:sess.exs[${i}].sets.slice(-1)[0]?.w||'',r:'',rir:'',done:false});render()">＋ ست</button> <button class="btn btn-ghost btn-small" onclick="warmGen(${i})">🔥 گرم‌کردنی</button> <button class="btn btn-ghost btn-small" onclick="dropAdd(${i})">⬇ دراپ‌ست</button> <input placeholder="یادداشت حرکت" style="margin-top:8px" value="${esc(x.note)}" oninput="sess.exs[${i}].note=this.value"></section>`}).join('')}
+<section class="panel"><div class="field"><label>یادداشت جلسه</label><textarea oninput="sess.notes=this.value">${esc(sess.notes)}</textarea></div></section><div class="nav-buttons"><button class="btn btn-danger" onclick="cancelSess()">لغو</button><button class="btn btn-primary" onclick="finishSess()">✔ پایان و ذخیره</button></div>`}
+function togSet(i,j){const s=sess.exs[i].sets[j];if(!s.done&&!num(s.r)){toast('ابتدا تکرار را وارد کن.');return}s.done=!s.done;if(s.done)startTimer(restFor(i));render()}
+function startTimer(sec){clearInterval(tmrI);tmrEnd=Date.now()+sec*1000;const el=$('#timer');el.style.display='block';const tick=()=>{const r=Math.ceil((tmrEnd-Date.now())/1000);if(r<=0){el.textContent='⏱ استراحت تمام شد';clearInterval(tmrI);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}setTimeout(()=>el.style.display='none',4000);return}el.textContent='⏱ '+fa(Math.floor(r/60))+':'+fa(String(r%60).padStart(2,'0'))};tick();tmrI=setInterval(tick,500);el.onclick=()=>{clearInterval(tmrI);el.style.display='none'}}
+function cancelSess(){if(confirm('جلسه بدون ذخیره لغو شود؟')){sess=null;clearInterval(tmrI);$('#timer').style.display='none';go('plan')}}
+function finishSess(){const exs=sess.exs.map(x=>({id:x.id,note:x.note,sets:x.sets.filter(s=>num(s.r)>0).map(s=>({w:num(s.w),r:num(s.r),rir:s.rir===''?'':num(s.rir),warm:s.t==='w',drop:s.t==='d'}))})).filter(x=>x.sets.length);
+ if(!exs.length){toast('حداقل یک ست با تکرار ثبت کن.');return}
+ const prs=[];exs.forEach(x=>{const h=exHist(x.id);if(!h.length)return;const b=x.sets.reduce((a,s)=>e1(s.w,s.r)>e1(a.w,a.r)?s:a),pe=Math.max(...h.map(k=>k.e)),pw=Math.max(...h.map(k=>k.w));if(e1(b.w,b.r)>pe*1.001)prs.push(EXS[x.id].fa+': رکورد قدرت تخمینی جدید ('+fn(e1(b.w,b.r))+' کیلو)');else if(b.w>pw)prs.push(EXS[x.id].fa+': رکورد وزنه ('+fn(b.w)+' کیلو)')});
+ D.logs.push({id:uid('log'),date:today(),planId:sess.planId,di:sess.di,name:sess.name,dur:Math.round((Date.now()-sess.t0)/60000),exs,notes:sess.notes,prs});saveD();sess=null;clearInterval(tmrI);$('#timer').style.display='none';go('home');
+ modal(`<div class="section-head"><h3>جلسه ذخیره شد 💪</h3><button class="ib" onclick="closeModal()">✕</button></div>${prs.length?`<h4>رکوردهای جدید</h4><ul class="l">${prs.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:mutedP('رکورد جدیدی در این جلسه ثبت نشد؛ ثبات هم بخشی از پیشرفت است.')}`)}
+/* ===== پیشرفت ===== */
+function chart(pts){if(pts.length<2)return mutedP('برای نمودار حداقل دو ثبت لازم است.');const ys=pts.map(p=>p.y),mn=Math.min(...ys),mx=Math.max(...ys),sp=(mx-mn)||1,W=300,H=120,pd=16;const X=i=>pd+i*(W-2*pd)/(pts.length-1),Y=y=>H-pd-(y-mn)/sp*(H-2*pd);
+ return `<svg viewBox="0 0 ${W} ${H}" class="chart"><path d="${pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(p.y).toFixed(1)).join(' ')}" fill="none" stroke="#a3e635" stroke-width="2"/>${pts.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="2.6" fill="#a3e635"/>`).join('')}<text x="4" y="11" font-size="9" fill="#9aa3af">${fn(mx)}</text><text x="4" y="${H-3}" font-size="9" fill="#9aa3af">${fn(mn)}</text><text x="${W-4}" y="11" font-size="9" fill="#9aa3af" text-anchor="end">${fd(pts[pts.length-1].d)}</text></svg>`}
+function vProg(){const ids=[...new Set(D.logs.flatMap(l=>l.exs.map(x=>x.id)))].filter(i=>EXS[i]);if(chartEx==null||!ids.includes(chartEx))chartEx=ids[0]??null;
+ const wm=D.metrics.filter(m=>num(m.weight)).sort((a,b)=>a.date<b.date?-1:1).map(m=>({y:num(m.weight),d:m.date})),eh=chartEx!=null?exHist(chartEx).map(h=>({y:h.e,d:h.date})):[],v=volume(7),per=num(A.sessionsPerWeek)||3,ad=Math.min(100,Math.round(D.logs.filter(l=>daysAgo(l.date)<28).length/(per*4)*100));
+ const prs=ids.map(i=>{const h=exHist(i);return{i,e:Math.max(...h.map(k=>k.e)),w:Math.max(...h.map(k=>k.w))}}).sort((a,b)=>b.e-a.e).slice(0,8);
+ const wkc=Array.from({length:8},(_,k)=>D.logs.filter(l=>Math.floor(daysAgo(l.date)/7)===7-k).length),mx=Math.max(1,...wkc);
+ return `<section class="hero"><div class="eyebrow">تحلیل عملکرد</div><h2>پیشرفت من</h2></section><div class="detail-grid"><div class="metric"><small>کل جلسات</small><strong>${fa(D.logs.length)}</strong></div><div class="metric"><small>پایبندی ۴ هفته</small><strong>${fa(ad)}٪</strong></div></div>
+<section class="panel"><div class="section-head"><h3>وزن بدن</h3></div>${chart(wm)}<div class="fields" style="margin-top:12px"><div class="field"><label>وزن</label><input id="mw" inputmode="decimal"></div><div class="field"><label>دور کمر</label><input id="mwa" inputmode="decimal"></div><div class="field"><label>دور بازو</label><input id="mar" inputmode="decimal"></div><div class="field"><label>دور سینه</label><input id="mch" inputmode="decimal"></div></div><button class="btn btn-secondary btn-block" style="margin-top:10px" onclick="addMetric()">ثبت اندازه‌ها</button></section>
+<section class="panel"><div class="section-head"><h3>روند قدرت (e1RM تقریبی)</h3></div>${ids.length?`<select onchange="chartEx=+this.value;render()">${ids.map(i=>`<option value="${i}" ${i===chartEx?'selected':''}>${esc(EXS[i].fa)}</option>`).join('')}</select><div style="margin-top:10px">${chart(eh)}</div>`:mutedP('پس از ثبت جلسات، نمودار اینجا ظاهر می‌شود.')}</section>
+<section class="panel"><div class="section-head"><h3>جلسات ۸ هفته اخیر</h3></div><div class="row" style="align-items:flex-end;height:80px">${wkc.map(n=>`<div class="grow" style="background:var(--accent);opacity:${n?1:.2};height:${Math.max(4,n/mx*100)}%;border-radius:5px" title="${n}"></div>`).join('')}</div></section>
+<section class="panel"><div class="section-head"><h3>حجم تمرین ۷ روز اخیر (ست مؤثر)</h3></div>${Object.keys(M).map(m=>`<div class="row sm" style="margin-bottom:6px"><span style="width:90px">${M[m]}</span><div class="bar grow"><i style="width:${Math.min(100,(v[m]||0)/20*100)}%"></i></div><span style="width:30px;text-align:left">${fn(v[m]||0)}</span></div>`).join('')}</section>
+<section class="panel"><div class="section-head"><h3>رکوردهای شخصی</h3></div>${prs.map(r=>`<div class="detail-row"><span>${esc(EXS[r.i].fa)}</span><strong>${fn(r.e)} kg (e1RM) · ${fn(r.w)} kg</strong></div>`).join('')||mutedP('هنوز رکوردی ثبت نشده.')}</section>
+<section class="panel"><div class="section-head"><h3>تاریخچه جلسات</h3></div>${D.logs.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,12).map(l=>`<div class="ex"><div class="row"><strong class="grow sm">${esc(l.name)} · ${fd(l.date)}</strong><button class="ib" onclick="delLog('${l.id}')">🗑</button></div><div class="mut sm">${fa(l.exs.length)} حرکت · ${fa(l.exs.reduce((a,x)=>a+x.sets.length,0))} ست${l.dur?' · '+fa(l.dur)+' دقیقه':''}${(l.prs||[]).length?' · 🏆 '+fa(l.prs.length)+' رکورد':''}</div></div>`).join('')||mutedP('هنوز جلسه‌ای ثبت نشده.')}</section>`}
+function addMetric(){const g=i=>num($('#'+i).value);const m={date:today(),weight:g('mw'),waist:g('mwa'),arm:g('mar'),chest:g('mch')};if(!m.weight&&!m.waist&&!m.arm&&!m.chest){toast('حداقل یک مقدار وارد کن.');return}D.metrics.push(m);if(m.weight){A.weight=m.weight;sPut('profiles',A)}saveD();toast('ثبت شد.');render()}
+function delLog(id){if(confirm('این جلسه حذف شود؟')){D.logs=D.logs.filter(l=>l.id!==id);saveD();render()}}
+/* ===== ابزارها ===== */
+function age(){return A.birthDate?new Date().getFullYear()-new Date(A.birthDate).getFullYear():''}
+function vTools(){const m=A.gender==='زن'?'f':'m';
+ return `<section class="hero"><div class="eyebrow">ابزارهای محاسباتی</div><h2>محاسبه‌گرها</h2><p>همهٔ نتایج تقریبی هستند و جایگزین ارزیابی تخصصی نیستند.</p></section>
+<section class="panel"><div class="section-head"><h3>BMI، دور کمر به قد، چربی بدن</h3></div><div class="fields"><div class="field"><label>قد (cm)</label><input id="th" inputmode="decimal" value="${A.height||''}"></div><div class="field"><label>وزن (kg)</label><input id="tw" inputmode="decimal" value="${A.weight||''}"></div><div class="field"><label>دور کمر (cm)</label><input id="twa" inputmode="decimal" value="${A.measurements?.waist||''}"></div><div class="field"><label>سن</label><input id="ta" inputmode="numeric" value="${age()}"></div><div class="field"><label>جنسیت</label><select id="ts"><option value="m" ${m==='m'?'selected':''}>مرد</option><option value="f" ${m==='f'?'selected':''}>زن</option></select></div></div><button class="btn btn-secondary btn-block" style="margin-top:10px" onclick="tBMI()">محاسبه</button><div id="rBMI"></div></section>
+<section class="panel"><div class="section-head"><h3>۱RM تخمینی و جدول بار</h3></div><div class="fields"><div class="field"><label>وزنه (kg)</label><input id="rw" inputmode="decimal"></div><div class="field"><label>تکرار</label><input id="rr" inputmode="numeric"></div></div><button class="btn btn-secondary btn-block" style="margin-top:10px" onclick="tRM()">محاسبه</button><div id="rRM"></div></section>
+<section class="panel"><div class="section-head"><h3>کالری و درشت‌مغذی‌ها</h3></div><div class="fields"><div class="field"><label>سطح فعالیت</label><select id="cact"><option value="1.2">کم‌تحرک</option><option value="1.375">سبک (۱–۳ جلسه)</option><option value="1.55" selected>متوسط (۳–۵ جلسه)</option><option value="1.725">زیاد (۶–۷ جلسه)</option></select></div><div class="field"><label>هدف</label><select id="cg"><option value="-0.15" ${goalKey(A)==='fat'?'selected':''}>کاهش چربی (−۱۵٪)</option><option value="0">حفظ وزن</option><option value="0.1" ${goalKey(A)==='hyp'?'selected':''}>افزایش حجم (+۱۰٪)</option></select></div></div><button class="btn btn-secondary btn-block" style="margin-top:10px" onclick="tCal()">محاسبه (از اطلاعات بالا)</button><div id="rCal"></div></section>
+<section class="panel"><div class="section-head"><h3>حجم تمرین</h3></div><div class="fields"><div class="field"><label>ست</label><input id="vs" inputmode="numeric"></div><div class="field"><label>تکرار</label><input id="vr" inputmode="numeric"></div><div class="field"><label>وزنه (kg)</label><input id="vw" inputmode="decimal"></div></div><button class="btn btn-secondary btn-block" style="margin-top:10px" onclick="const r=num($('#vs').value)*num($('#vr').value)*num($('#vw').value);$('#rV').innerHTML='<div class=\\'notice info\\'>حجم کل ≈ '+fn(r)+' کیلوگرم</div>'">محاسبه</button><div id="rV"></div></section>
+<section class="panel"><div class="section-head"><h3>راهنمای زمان استراحت</h3></div><ul class="l"><li>قدرت (۳–۶ تکرار): ۳ تا ۵ دقیقه</li><li>عضله‌سازی، حرکات ترکیبی: ۲ تا ۳ دقیقه</li><li>حرکات تک‌مفصلی: ۱ تا ۲ دقیقه</li><li>استقامت عضلانی: ۳۰ تا ۶۰ ثانیه</li></ul></section>`}
+function tBMI(){const h=num($('#th').value),w=num($('#tw').value),wa=num($('#twa').value),a=num($('#ta').value),s=$('#ts').value;if(!h||!w){toast('قد و وزن را وارد کن.');return}const b=w/((h/100)**2);const c=b<18.5?'کم‌وزن':b<25?'طبیعی':b<30?'اضافه‌وزن':'چاقی';let o=`<div class="notice info">BMI ≈ ${fn(b)} (${c}). BMI توده عضلانی را از چربی تفکیک نمی‌کند.`;if(wa)o+=`<br>نسبت دور کمر به قد ≈ ${(wa/h).toFixed(2).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])} (زیر ۰٫۵ معمولاً مطلوب).`;if(a){const f=1.2*b+.23*a-10.8*(s==='m'?1:0)-5.4;o+=`<br>چربی بدن (برآورد تقریبی) ≈ ${fn(f)}٪ — خطای این فرمول می‌تواند چند درصد باشد.`}$('#rBMI').innerHTML=o+'</div>'}
+function tRM(){const w=num($('#rw').value),r=num($('#rr').value);if(!w||!r||r>30){toast('وزنه و تکرار (حداکثر ۳۰) را وارد کن.');return}const ep=w*(1+r/30),br=r<37?w*36/(37-r):ep,rm=(ep+br)/2;$('#rRM').innerHTML=`<div class="notice info">۱RM تخمینی ≈ ${fn(rm)} کیلو (میانگین Epley و Brzycki؛ دقت بهتر در ۱۰ تکرار یا کمتر)</div>`+[.6,.65,.7,.75,.8,.85,.9,.95].map(p=>`<div class="detail-row"><span>${fa(Math.round(p*100))}٪</span><strong>${fn(rm*p)} kg · حدود ${fa(Math.max(1,Math.round(30*(1/p-1))))} تکرار</strong></div>`).join('')}
+function tCal(){const h=num($('#th').value),w=num($('#tw').value),a=num($('#ta').value),s=$('#ts').value;if(!h||!w||!a){toast('قد، وزن و سن را بالا وارد کن.');return}const bmr=10*w+6.25*h-5*a+(s==='m'?5:-161),t=bmr*num($('#cact').value),g=num($('#cg').value),k=t*(1+g),p=w*(g<0?2:1.8),f=w*.9,c=(k-p*4-f*9)/4;$('#rCal').innerHTML=`<div class="notice info">متابولیسم پایه ≈ ${fa(Math.round(bmr))} · نگهداری ≈ ${fa(Math.round(t))} · هدف ≈ <b>${fa(Math.round(k))}</b> کیلوکالری<br>پروتئین ≈ ${fa(Math.round(p))} گرم · چربی ≈ ${fa(Math.round(f))} گرم · کربوهیدرات ≈ ${fa(Math.max(0,Math.round(c)))} گرم<br>تخمینی است؛ پس از ۲ تا ۳ هفته با روند وزن تنظیم کن.</div>`}
+/* ===== آناتومی ===== */
+const REG=[['tp','f','<polygon points="68,42 92,42 104,54 56,54"/>'],['sh','f','<ellipse cx="50" cy="66" rx="13" ry="11"/><ellipse cx="110" cy="66" rx="13" ry="11"/>'],['ch','f','<ellipse cx="68" cy="80" rx="17" ry="13"/><ellipse cx="92" cy="80" rx="17" ry="13"/>'],['bi','f','<ellipse cx="40" cy="102" rx="8" ry="18"/><ellipse cx="120" cy="102" rx="8" ry="18"/>'],['fo','f','<ellipse cx="34" cy="140" rx="7" ry="20"/><ellipse cx="126" cy="140" rx="7" ry="20"/>'],['ab','f','<rect x="66" y="96" width="28" height="52" rx="8"/>'],['qu','f','<ellipse cx="66" cy="200" rx="14" ry="40"/><ellipse cx="94" cy="200" rx="14" ry="40"/>'],['ca','f','<ellipse cx="64" cy="288" rx="9" ry="30"/><ellipse cx="96" cy="288" rx="9" ry="30"/>'],
+ ['tp','b','<polygon points="228,42 252,42 268,58 240,72 212,58"/>'],['sh','b','<ellipse cx="210" cy="68" rx="13" ry="11"/><ellipse cx="270" cy="68" rx="13" ry="11"/>'],['ba','b','<rect x="218" y="76" width="44" height="50" rx="10"/>'],['tr','b','<ellipse cx="200" cy="102" rx="8" ry="18"/><ellipse cx="280" cy="102" rx="8" ry="18"/>'],['fo','b','<ellipse cx="194" cy="140" rx="7" ry="20"/><ellipse cx="286" cy="140" rx="7" ry="20"/>'],['gl','b','<ellipse cx="228" cy="152" rx="14" ry="14"/><ellipse cx="252" cy="152" rx="14" ry="14"/>'],['ha','b','<ellipse cx="226" cy="208" rx="13" ry="38"/><ellipse cx="254" cy="208" rx="13" ry="38"/>'],['ca','b','<ellipse cx="224" cy="288" rx="9" ry="30"/><ellipse cx="256" cy="288" rx="9" ry="30"/>']];
+function vAnat(){const l=selM?EXS.filter(e=>e.pm===selM):[];return `<section class="hero"><div class="eyebrow">آناتومی</div><h2>نقشه عضلات</h2><p>روی هر عضله بزن. تصویر شماتیک است.</p></section><section class="panel"><svg viewBox="0 0 320 340" style="width:100%;height:auto"><circle cx="80" cy="24" r="16" fill="#2a303b"/><circle cx="240" cy="24" r="16" fill="#2a303b"/>${REG.map(([m,v,s])=>`<g class="muscle ${selM===m?'sel':''}" onclick="selM='${m}';render()">${s}</g>`).join('')}<text x="80" y="334" font-size="11" fill="#9aa3af" text-anchor="middle">جلو</text><text x="240" y="334" font-size="11" fill="#9aa3af" text-anchor="middle">پشت</text></svg></section>
+${selM?`<section class="panel"><div class="section-head"><h3>${M[selM]}</h3></div><p class="mut">${MI[selM]}</p><div class="mut sm">حرکات ترکیبی: ${fa(l.filter(e=>e.comp).length)} · تک‌مفصلی/میان‌تنه: ${fa(l.filter(e=>!e.comp).length)}</div><div style="margin:8px 0">${l.slice(0,8).map(e=>`<span class="tag" style="cursor:pointer" onclick="showEx(${e.id})">${esc(e.fa)}</span>`).join('')}</div><button class="btn btn-primary btn-block" onclick="libF={q:'',m:'${selM}',e:'',l:'',t:''};go('lib')">مشاهده همهٔ حرکات ${M[selM]}</button></section>`:''}`}
+/* ===== مربی هوشمند ===== */
+function vCoach(){const ins=insights(A);return `<section class="hero"><div class="eyebrow">مربی هوشمند</div><h2>مربی شخصی تو</h2><p>تحلیل محلی و قابل‌توضیح همیشه فعال است. چت و ساخت برنامه با هوش مصنوعی (Claude) نیاز به اینترنت و کلید API دارد.</p></section>
+<section class="panel"><div class="section-head"><h3>تحلیل وضعیت</h3></div>${ins.map(insHTML).join('')||mutedP('نکته‌ای نیست.')}</section>
+<section class="panel"><div class="section-head"><h3>گفتگو با مربی</h3><button class="btn btn-ghost btn-small" onclick="openSettings()">⚙ کلید API</button></div>${S.key?'':'<div class="notice info">برای پاسخ‌های هوش مصنوعی، کلید API را در تنظیمات وارد کن. بدون کلید، مربی محلی به پرسش‌های رایج پاسخ می‌دهد.</div>'}
+<div id="chat">${D.chat.map(c=>`<div class="bub ${c.r==='u'?'u':'a'}">${esc(c.t)}</div>`).join('')||mutedP('بپرس: «چرا پیشرفت نمی‌کنم؟»، «این هفته چه کار کنم؟»، «حرکت جایگزین زانو‌دردم؟»')}</div>
+<div class="row" style="flex-wrap:wrap;margin:8px 0">${['وضعیت من چطوره؟','چرا پیشرفتم کند شده؟','برنامه ام را ارزیابی کن','کالری و تغذیه'].map(q=>`<button class="btn btn-ghost btn-small" onclick="ask('${q}')">${q}</button>`).join('')}</div>
+<div class="row"><input id="cin" placeholder="پیام..." onkeydown="if(event.key==='Enter')ask()"><button class="btn btn-primary" onclick="ask()" ${busy?'disabled':''}>ارسال</button></div></section>
+<button class="btn btn-secondary btn-block" onclick="genPlanAI()" ${busy?'disabled':''}>✨ ساخت برنامه کامل با هوش مصنوعی</button>`}
+function localCoach(q){const t=nn(q),ins=insights(A),pl=activePlan();
+ if(/پیشرفت|ثابت|رکود|کند/.test(t)){const x=ins.filter(i=>i.l>=3);return x.length?x.map(i=>i.t+'\n'+i.m).join('\n\n'):'نشانهٔ روشنی از توقف در داده‌هایت نیست. مطمئن شو RIR حدود ۱–۲ است، حجم هفتگی هر عضله کافی است و خواب و پروتئین را پوشش می‌دهی. سه جلسه دیگر ثبت کن تا دقیق‌تر تحلیل کنم.'}
+ if(/برنامه|ارزیابی/.test(t)){if(!pl)return 'برنامه فعالی نداری. از دکمهٔ «ساخت برنامه» استفاده کن.';const pv=planVol(pl),low=Object.keys(M).filter(m=>(pv[m]||0)<6).map(m=>M[m]);return `برنامه «${pl.name}» ${fa(pl.days.length)} روز دارد. عضلات با حجم هفتگی کمتر از ۶ ست (تخمینی): ${low.join('، ')||'ندارد'}. اگر هدفت ${GC[goalKey(A)].n} است، حجم عضلات اولویت‌دار را به تدریج به ۱۰–۲۰ ست هفتگی برسان.`}
+ if(/کالری|تغذیه|پروتئین|رژیم/.test(t))return 'برای برآورد کالری و پروتئین از بخش «ابزار» استفاده کن. قاعدهٔ تقریبی: پروتئین ۱٫۶ تا ۲٫۲ گرم به‌ازای هر کیلو وزن بدن. این‌ها برآورد هستند و جایگزین مشاوره تغذیه نیستند.'
+ if(/خسته|ریکاوری|خواب|دیلود/.test(t)){const r=recAvg();return r==null?'چک‌این ریکاوری روزانه را در خانه ثبت کن تا بتوانم وضعیتت را بسنجم.':'میانگین ریکاوری هفته اخیر '+fn(r)+' از ۵ است. '+(r<2.8?'پیشنهاد می‌کنم حجم را موقتاً کم کنی.':'وضعیت قابل‌قبول است.')}
+ return ins.length?'خلاصهٔ وضعیت:\n\n'+ins.slice(0,3).map(i=>'• '+i.t+': '+i.m).join('\n\n'):'برای پاسخ‌های آزاد، کلید API را در تنظیمات وارد کن؛ تا آن موقع می‌توانم دربارهٔ پیشرفت، برنامه، ریکاوری و تغذیه راهنمایی کنم.'}
+function coachCtx(){const pl=activePlan(),lg=D.logs.slice(-5).map(l=>l.date+' '+l.name+': '+l.exs.map(x=>EXS[x.id]?.fa+' '+x.sets.map(s=>s.w+'×'+s.r).join(',')).join(' | ')).join('\n'),ra=recAvg();
+ return `پروفایل: ${profileSummary(A)}\nبرنامه فعال: ${pl?pl.name+' — '+pl.days.map(d=>d.name+': '+d.items.map(i=>EXS[i.ex].fa+' '+i.sets+'×'+i.rmin+'-'+i.rmax).join('، ')).join(' / '):'ندارد'}\nآخرین جلسات:\n${lg||'ندارد'}\nریکاوری ۷ روز: ${ra==null?'ثبت نشده':fn(ra)+'/5'}\nتحلیل محلی: ${insights(A).map(i=>i.t).join('؛ ')}`}
+async function llm(msgs,sys,max=1500){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':S.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:S.model,max_tokens:max,system:sys,messages:msgs})});const j=await r.json();if(!r.ok)throw new Error(j.error?.message||('HTTP '+r.status));return j.content.filter(c=>c.type==='text').map(c=>c.text).join('\n')}
+const SYS='تو یک مربی بدنسازی باتجربه و محتاط هستی. همیشه فارسی، کوتاه، عملی و مرحله‌به‌مرحله پاسخ بده. فقط بر اساس داده‌های ورزشکار (پروفایل، برنامه، جلسات) نظر بده و عدم قطعیت را بیان کن. پیش از تغییر حرکتی که پیشرفت دارد، تکنیک، حجم، شدت، استراحت و ریکاوری را بررسی کن. محدودیت‌ها و آسیب‌ها فیلتر ایمنی هستند. تشخیص پزشکی نده؛ در درد مفصلی یا علائم نگران‌کننده ارجاع به پزشک/فیزیوتراپیست بده. ادعای علمی بی‌پشتوانه نکن و اعداد را «تقریبی» بیان کن.';
+async function ask(pre){const el=$('#cin'),q=pre||(el&&el.value.trim());if(!q||busy)return;D.chat.push({r:'u',t:q});busy=true;render();
+ try{let a;if(S.key){const hist=D.chat.slice(-10).map(c=>({role:c.r==='u'?'user':'assistant',content:c.t}));hist[0].role==='assistant'&&hist.shift();a=await llm(hist,SYS+'\n\nداده‌های ورزشکار:\n'+coachCtx())}else a=localCoach(q);D.chat.push({r:'a',t:a})}
+ catch(e){D.chat.push({r:'a',t:'خطا در ارتباط با هوش مصنوعی: '+e.message+'\nپاسخ مربی محلی:\n'+localCoach(q)})}
+ D.chat=D.chat.slice(-30);busy=false;saveD();render()}
+async function genPlanAI(){if(!S.key){toast('ابتدا کلید API را در تنظیمات وارد کن.');openSettings();return}if(busy)return;busy=true;render();toast('در حال طراحی برنامه با هوش مصنوعی...');
+ try{const c=ctxFor(A),n=Math.round(num(A.sessionsPerWeek))||3,pool=EXS.filter(e=>allowed(e,c)),lib=pool.map(e=>`${e.id}|${e.fa}|${M[e.pm]}|${EQ[e.eq]}|${e.lv}`).join('\n');
+  const u=`برای این ورزشکار یک برنامه تمرینی ${n} روزه در هفته بساز.\n${profileSummary(A)}\nتاریخچه و تحلیل:\n${coachCtx()}\n\nفقط از این حرکات (id|نام|عضله|تجهیزات|سطح) استفاده کن:\n${lib}\n\nقوانین: هر روز حداکثر ${Math.max(4,Math.min(9,Math.round((num(A.sessionMinutes)||60)/9)))} حرکت، حرکات ترکیبی اول، تعادل الگوهای حرکتی، عضلات اولویت‌دار حجم بیشتر. خروجی فقط JSON معتبر بدون هیچ متن دیگر با این ساختار: {"name":"","days":[{"name":"","items":[{"id":0,"sets":3,"rmin":6,"rmax":10,"rest":120,"rir":2,"why":"دلیل کوتاه فارسی"}]}]}`;
+  const t=await llm([{role:'user',content:u}],SYS,6000),m=t.match(/\{[\s\S]*\}/);if(!m)throw new Error('پاسخ JSON نبود');const j=JSON.parse(m[0]),ok=new Set(pool.map(e=>e.id));
+  const days=(j.days||[]).slice(0,7).map((d,i)=>({name:String(d.name||'روز '+fa(i+1)),key:'',items:(d.items||[]).filter(x=>ok.has(+x.id)).slice(0,10).map(x=>{const it=newItem(+x.id);it.sets=Math.max(1,Math.min(6,num(x.sets)||3));it.rmin=Math.max(1,num(x.rmin)||it.rmin);it.rmax=Math.max(it.rmin,num(x.rmax)||it.rmax);it.rest=Math.max(20,Math.min(360,num(x.rest)||it.rest));it.rir=Math.max(0,Math.min(5,num(x.rir)));it.why=['پیشنهاد مربی هوش مصنوعی: '+String(x.why||''),'از فیلتر ایمنی و تجهیزات برنامه عبور کرد'];return it})})).filter(d=>d.items.length);
+  if(!days.length)throw new Error('برنامهٔ معتبری تولید نشد');days.forEach(d=>{const f=d.items.find(x=>EXS[x.ex].comp);if(f)f.warm=true});
+  const pl={id:uid('plan'),name:String(j.name||'برنامه هوش مصنوعی'),goal:GC[goalKey(A)].n,weeks:8,days,source:'ai',assume:['این برنامه را مدل هوش مصنوعی پیشنهاد داده و اپ فقط حرکات مجاز و مقادیر منطقی را نگه داشته است. پیش از اجرا مرور کن.'],createdAt:new Date().toISOString()};
+  D.plans.push(pl);D.activePlan=pl.id;await saveD();editPid=pl.id;busy=false;toast('برنامه ساخته شد.');go('pedit')}
+ catch(e){busy=false;render();toast('خطا: '+e.message)}}
+/* ===== تنظیمات و پشتیبان ===== */
+function openSettings(){modal(`<div class="section-head"><h3>تنظیمات</h3><button class="ib" onclick="closeModal()">✕</button></div><h4>هوش مصنوعی (اختیاری)</h4><div class="field"><label>کلید API آنتروپیک</label><input id="skey" type="password" value="${esc(S.key)}" placeholder="sk-ant-..." style="direction:ltr"></div><div class="field" style="margin-top:8px"><label>نام مدل</label><input id="smod" value="${esc(S.model)}" style="direction:ltr"></div><div class="notice warn">کلید فقط در همین مرورگر ذخیره می‌شود و مستقیماً به سرور آنتروپیک ارسال می‌شود. روی دستگاه مشترک وارد نکن. هزینهٔ مصرف با حساب خودت است. خلاصهٔ اطلاعات پروفایل و تمرین هنگام استفاده به مدل ارسال می‌شود.</div><button class="btn btn-primary btn-block" onclick="S.key=$('#skey').value.trim();S.model=$('#smod').value.trim()||'claude-sonnet-5-5';saveS();closeModal();toast('ذخیره شد.')">ذخیره</button><h4>پشتیبان‌گیری</h4><div class="row"><button class="btn btn-secondary grow" onclick="exportAll()">⬇ دریافت پشتیبان</button><button class="btn btn-secondary grow" onclick="$('#imp').click()">⬆ بازیابی</button></div>${A?`<h4>حذف</h4><button class="btn btn-danger btn-block" onclick="delProfile()">حذف پروفایل «${esc(A.name)}» و همهٔ داده‌هایش</button>`:''}`)}
+async function exportAll(){try{const pr=await sAll('profiles'),da=await sAll('data'),b=new Blob([JSON.stringify({app:'iron-library',v:2,at:new Date().toISOString(),profiles:pr,data:da})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='iron-library-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast('پشتیبان دریافت شد.')}catch(e){toast('پشتیبان‌گیری انجام نشد.')}}
+async function delProfile(){if(!confirm('این کار قابل بازگشت نیست. ادامه می‌دهی؟'))return;const id=A.id;await sDel('profiles',id);await sDel('data',id);profiles=await sAll('profiles');A=null;D=null;closeModal();go('list');toast('حذف شد.')}
+$('#imp').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=='iron-library')throw 0;if(!confirm('اطلاعات هم‌شناسه با نسخهٔ پشتیبان جایگزین می‌شوند. ادامه؟'))return;for(const p of j.profiles||[])await sPut('profiles',p);for(const d of j.data||[])await sPut('data',d);profiles=await sAll('profiles');toast('بازیابی انجام شد.');if(A)await loadD(A.id);render()}catch(e){toast('فایل پشتیبان معتبر نیست.')}});
+async function init(){try{db=await openDB();profiles=await sAll('profiles')}catch(e){console.warn(e);useLS=true;try{profiles=await sAll('profiles')}catch(e2){profiles=[]}}render()}
+/* ================= نسخه ۲ ================= */
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+document.head.insertAdjacentHTML('beforeend','<style>#print{display:none}@media print{body>*:not(#print){display:none!important}#print{display:block!important;background:#fff;color:#000;direction:rtl;font-family:Tahoma,sans-serif;padding:10px}#print h1{font-size:18px}#print h2{font-size:14px;margin:14px 0 4px}#print table{width:100%;border-collapse:collapse;font-size:11px}#print td,#print th{border:1px solid #888;padding:4px;text-align:right}#print th{background:#eee}}</style>');
+document.body.insertAdjacentHTML('beforeend','<div id="print"></div>');
+/* --- ۱) نکتهٔ اختصاصی هر حرکت --- */
+const TIPS=`Barbell Bench Press=میله را روی قسمت پایین سینه فرود بیاور و آرنج‌ها حدود ۴۵ تا ۶۰ درجه از تنه فاصله داشته باشند.
+Incline Barbell Press=شیب ۳۰ تا ۴۵ درجه کافی است؛ شیب بیشتر فشار را به سرشانه می‌برد.
+Decline Barbell Press=دامنه کوتاه‌تر است؛ همیار یا قفسه ایمنی داشته باش و میله را کنترل‌شده فرود بیاور.
+Dumbbell Bench Press=دمبل‌ها را در پایین عمیق‌تر از هالتر پایین بیاور تا کشش سینه بیشتر شود.
+Incline Dumbbell Press=مچ‌ها بالای آرنج و در بالای حرکت دمبل‌ها را کمی به هم نزدیک کن.
+Neutral-Grip DB Press=کف دست‌ها رو به هم؛ برای شانه‌های حساس راحت‌تر از دستگیرهٔ دست‌باز است.
+Machine Chest Press=ارتفاع صندلی را تنظیم کن تا دسته‌ها هم‌سطح میانهٔ سینه باشند و کتف‌ها به پشتی بچسبند.
+Incline Machine Press=ارتفاع صندلی را طوری بگیر که مسیر فشار به سمت بالای سینه باشد.
+Smith Machine Bench Press=پاها را کمی جلوتر از حالت هالتر بگذار و روی کنترل پایین‌آمدن تمرکز کن.
+DB Floor Press=آرنج‌ها در پایین روی زمین می‌نشینند؛ دامنهٔ کوتاه و مناسب شانه‌های حساس.
+Dumbbell Fly=آرنج‌ها کمی خم و ثابت؛ مثل آغوش باز کردن حرکت کن و در پایین بیش‌ازحد کشش نده.
+Incline Dumbbell Fly=وزنهٔ سبک‌تر از پرس؛ تمرکز روی کشش بالای سینه بدون چرخاندن شانه‌ها.
+Cable Crossover=کمی به جلو خم شو، دست‌ها را جلوی سینه به هم برسان و انقباض را نگه دار.
+Low-to-High Cable Fly=از پایین به سمت چانه بالا بیا؛ بخش بالایی سینه را درگیر می‌کند.
+Cable Bench Fly=مسیر قوسی و کنترل در برگشت را حفظ کن؛ سیم‌کش‌ها هم‌سطح باشند.
+Pec Deck Fly=پشتت را به پشتی بچسبان، با آرنج فشار بده و در انقباض ۱ ثانیه مکث کن.
+Push-Up=بدن یک خط صاف از سر تا پاشنه؛ شکم و باسن منقبض و آرنج‌ها حدود ۴۵ درجه.
+Decline Push-Up=هرچه پا بالاتر باشد فشار روی شانه بیشتر می‌شود؛ با ارتفاع کم شروع کن.
+Banded Push-Up=کش دور کتف‌ها؛ در بالای حرکت قفل نرم آرنج را حفظ کن.
+Band Chest Press=کش را پشت کتف‌ها ببند و با کنترل فشار بده؛ برای گرم‌کردن هم مناسب است.
+Chest Dip=تنه کمی به جلو خم و آرنج‌ها به بیرون برای تأکید روی سینه؛ با شانهٔ حساس عمیق نرو.
+Dumbbell Pullover=آرنج‌ها کمی خم و ثابت؛ دمبل را پشت سر پایین ببر تا کشش قفسه سینه حس شود.
+Pull-Up=از آویزان کامل شروع کن، کتف را پایین بکش و سینه را به سمت بار ببر؛ تاب نده.
+Chin-Up=دست‌ها هم‌عرض شانه و کف دست رو به خود؛ دوسر بازو بیشتر درگیر می‌شود.
+Assisted Pull-Up=کمک دستگاه را به‌تدریج کم کن؛ دامنهٔ کامل مهم‌تر از وزنهٔ کمکی است.
+Lat Pulldown=بار را به بالای سینه بکش، سینه را بالا نگه دار و آرنج‌ها را به پهلو ببر، نه پشت گردن.
+Close-Grip Lat Pulldown=دستگیرهٔ V یا خنثی؛ آرنج‌ها کنار بدن و کشش کامل در بالا.
+Reverse-Grip Pulldown=کف دست رو به خود؛ بخش پایینی زیربغل و دوسر بیشتر درگیر می‌شود.
+Single-Arm Pulldown=هر طرف جدا؛ تنه ثابت و آرنج به سمت لگن.
+Band Pulldown=کش را از بالا محکم ببند و کشش را تا انتها کنترل کن.
+Barbell Bent-Over Row=تنه حدود ۴۵ درجه، کمر خنثی؛ میله را به پایین شکم بکش.
+Yates Row=تنه بالاتر از رو معمولی و دست‌ها معکوس؛ با وزنهٔ متوسط و کمر خنثی.
+One-Arm Dumbbell Row=دست مقابل روی نیمکت؛ دمبل را به سمت لگن بکش نه شانه.
+Chest-Supported DB Row=سینه روی نیمکت شیب‌دار؛ فشار از کمر برداشته می‌شود و زیربغل خالص‌تر کار می‌کند.
+Seated Cable Row=تنه ثابت و بدون تکان به عقب؛ در انتها کتف‌ها را جمع کن و آرام برگرد.
+Single-Arm Cable Row=تنه را کمی بچرخان تا دامنه بیشتر شود و آرنج را کنار پهلو بکش.
+Machine Row=سینه به پشتی بچسبد؛ با آرنج بکش و ۱ ثانیه در انقباض مکث کن.
+T-Bar Row=سینه بالا و کمر خنثی؛ وزنه را به شکم بالایی بکش و تاب نده.
+Smith Machine Row=مسیر ثابت است؛ تنه را ثابت نگه دار و به عقب نیفت.
+Band Row=کش را در ارتفاع سینه ببند و در انتها کتف‌ها را جمع کن.
+Inverted Row=بدن صاف؛ هرچه افقی‌تر باشد سخت‌تر است. سینه را به میله برسان.
+Straight-Arm Pulldown=بازوها تقریباً صاف؛ تمرکز روی لت نه سه‌سر، کمی به جلو خم باش.
+Conventional Deadlift=میله روی وسط پا، کمر خنثی، میله را به بدن بچسبان و با فشار پاها بلند کن.
+Rack Pull=از زانو یا کمی پایین‌تر؛ برای قفل بالا و گرفتن مناسب است، نه جایگزین ددلیفت کامل.
+Back Extension=تا خط تنه بالا بیا و از قوس بیش‌ازحد کمر پرهیز کن؛ انقباض باسن را هم حس کن.
+Barbell Shrug=شانه‌ها را مستقیم بالا ببر نه چرخشی؛ ۱ ثانیه مکث در بالا.
+Dumbbell Shrug=دمبل‌ها کنار بدن، شانه به سمت گوش و بدون خم کردن آرنج.
+Smith Shrug=میله جلوی بدن و مسیر عمودی؛ گردن را جلو نبر.
+Standing Overhead Press=شکم و باسن را سفت کن و سر را کمی عقب ببر تا میله مستقیم بالا برود.
+Seated Barbell Press=پشتی عمودی یا کمی شیب‌دار؛ از قوس کمر جلوگیری کن.
+Seated DB Shoulder Press=دمبل‌ها در ارتفاع گوش شروع شوند و در بالا کمی به هم نزدیک شوند.
+Arnold Press=در پایین کف دست رو به صورت و هنگام فشار بچرخان؛ سرعت را پایین نگه دار.
+Machine Shoulder Press=دسته‌ها هم‌سطح شانه؛ از قفل کامل آرنج در بالا پرهیز کن.
+Smith Shoulder Press=کمی جلوتر بنشین تا مسیر میله پشت سر نباشد.
+Push Press=با فرو رفتن کوتاه زانو انرژی بگیر و میله را بالای سر قفل کن؛ فقط با وزنهٔ مناسب.
+Pike Push-Up=لگن را بالا نگه دار و سر را بین دست‌ها پایین بیاور؛ پیش‌نیاز شنای هندستند.
+Dumbbell Lateral Raise=تا ارتفاع شانه با آرنج کمی خم؛ مچ را بالاتر از آرنج نبر و تاب نده.
+Cable Lateral Raise=تنش در تمام دامنه ثابت می‌ماند؛ دست را از جلوی بدن شروع کن.
+Machine Lateral Raise=بالش را روی بالای آرنج بگذار و با آرنج بزن نه با مچ.
+Band Lateral Raise=کش زیر پا؛ در بالا مکث کوتاه و بازگشت آرام.
+Dumbbell Front Raise=تا ارتفاع چشم نه بالاتر و بدن را عقب نده؛ حجم کم کافی است چون پرس‌ها جلوی شانه را کار می‌دهند.
+Cable Front Raise=پشت به دستگاه و دسته بین پا؛ مسیر را آرام کنترل کن.
+Bent-Over Rear Delt Fly=تنه موازی زمین؛ مثل باز کردن بال حرکت کن و به جلو نیفت.
+Cable Rear Delt Fly=سیم‌ها ضربدری؛ دست‌ها را تا کنار بدن بکش بدون جمع کردن شدید کتف.
+Reverse Pec Deck=سینه به پشتی و مچ‌ها نرم؛ با آرنج به عقب بزن.
+Face Pull=طناب تا سطح صورت؛ آرنج‌ها بالاتر از مچ و چرخش بیرونی در انتها. برای سلامت شانه عالی است.
+Band Pull-Apart=دست‌ها هم‌عرض شانه؛ کش را تا سینه باز کن و کتف را کمی جمع کن.
+Upright Row=دست‌ها عریض‌تر از شانه و آرنج تا ارتفاع شانه؛ با شانهٔ حساس اجرا نکن.
+Barbell Curl=آرنج‌ها ثابت کنار بدن، بدون عقب بردن تنه؛ پایین‌آمدن را آرام انجام بده.
+EZ-Bar Curl=گریپ شیب‌دار فشار مچ را کم می‌کند؛ از تاب کمر بپرهیز.
+Alternating DB Curl=در بالا مچ را کمی بچرخان تا کف دست رو به شانه شود.
+Hammer Curl=کف دست‌ها رو به هم؛ براکیالیس و ساعد را بیشتر درگیر می‌کند.
+Preacher Curl=پشت بازو روی پد؛ در پایین کامل صاف نکن تا فشار مفصل آرنج کم شود.
+Single-Arm DB Preacher Curl=هر دست جدا با دامنهٔ کامل و بدون بلند شدن آرنج از پد.
+Machine Preacher Curl=ارتفاع صندلی را تنظیم کن تا زیربغل روی پد بنشیند؛ مکث در انقباض.
+Concentration Curl=آرنج روی داخل ران و تنه ثابت؛ حرکت آرام و با انقباض کامل.
+Incline DB Curl=بازوها پشت بدن آویزان می‌شوند و دوسر بیشتر کشیده می‌شود؛ وزنهٔ سبک‌تر بردار.
+Cable Curl=سیم‌کش تنش ثابت می‌دهد؛ آرنج‌ها را جلوی بدن نبر.
+Cable Rope Hammer Curl=طناب را در انتها از هم باز کن و آرنج‌ها را به پهلو بچسبان.
+Spider Curl=سینه روی نیمکت شیب‌دار و بازوها آویزان؛ تاب دادن تقریباً غیرممکن است.
+Zottman Curl=بالا با کف دست رو به بالا، پایین‌آمدن با کف دست رو به پایین؛ ساعد را هم قوی می‌کند.
+Band Curl=کش زیر پا؛ در بالای حرکت که تنش بیشتر است مکث کن.
+Triceps Pushdown=آرنج‌ها ثابت کنار بدن؛ تا صاف شدن کامل فشار بده و مکث کن.
+Rope Pushdown=در انتها طناب را از هم باز کن تا انقباض بیشتر شود.
+Reverse-Grip Pushdown=کف دست رو به بالا؛ بخش داخلی سه‌سر را بیشتر می‌گیرد؛ وزنهٔ سبک.
+Overhead Cable Extension=آرنج‌ها بالای سر و ثابت؛ سر بلند سه‌سر را بیشتر می‌کشد.
+Overhead DB Extension=دمبل را با دو دست بالای سر نگه دار؛ آرنج‌ها به بیرون باز نشوند.
+Skull Crusher=میله را به پیشانی یا کمی پشت سر پایین ببر؛ آرنج‌ها ثابت و وزنه کنترل‌شده.
+Lying DB Extension=دمبل‌ها کنار سر؛ شانه را تکان نده.
+DB Triceps Kickback=آرنج بالای تنه ثابت؛ فقط ساعد حرکت کند و وزنه سبک باشد.
+Close-Grip Bench Press=دست‌ها هم‌عرض شانه نه خیلی نزدیک؛ آرنج‌ها نزدیک تنه.
+Triceps Dip=تنه عمودی و آرنج‌ها عقب؛ عمق را تا جایی ببر که شانه راحت بماند.
+Bench Dip=باسن نزدیک نیمکت و دامنهٔ کوتاه؛ برای شانهٔ حساس مناسب نیست.
+Machine Dip=مسیر ثابت؛ با فشار کف دست و قفل کامل در بالا.
+Diamond Push-Up=دست‌ها زیر سینه و آرنج‌ها نزدیک بدن؛ اگر مچ ناراحت شد زاویهٔ دست را باز کن.
+Band Pushdown=کش را بالا ببند؛ آرنج‌ها ثابت و تا انتها فشار بده.
+Machine Triceps Extension=پشت بازو روی پد و فشار تا صاف شدن کامل؛ مکث کوتاه.
+Barbell Wrist Curl=ساعد روی نیمکت و مچ آویزان؛ دامنهٔ کامل با وزنهٔ سبک.
+Reverse Wrist Curl=کف دست رو به پایین؛ عضلات پشت ساعد که معمولاً ضعیف‌اند.
+Reverse Curl=کف دست رو به پایین؛ براکیورادیالیس و ساعد را درگیر می‌کند؛ وزنهٔ سبک.
+Cable Wrist Curl=ساعد ثابت و حرکت فقط از مچ؛ تکرار بالا.
+DB Pronation-Supination=آرنج کنار بدن؛ چرخش آرام ساعد برای سلامت مچ.
+Dead Hang=شانه‌ها فعال و نه رها؛ زمان را به‌تدریج بیشتر کن.
+Farmer's Walk=قفسه سینه بالا و قدم‌های کوتاه و کنترل‌شده؛ قدرت گرفتن و مرکز بدن را هم‌زمان کار می‌دهد.
+Barbell Back Squat=میله روی تراپز، زانوها هم‌راستا با پنجه و تا عمقی برو که کمر گرد نشود.
+Front Squat=آرنج‌ها بالا و تنه عمودی؛ تحرک‌پذیری مچ و شانه می‌خواهد.
+Smith Machine Squat=پاها کمی جلوتر از میله؛ تعادل را جدی بگیر.
+Goblet Squat=دمبل نزدیک سینه؛ آموزش عالی عمق و حالت صحیح اسکوات.
+Hack Squat=پشت به پشتی؛ هرچه پاها پایین‌تر باشند روی چهارسر بیشتر کار می‌شود.
+Leg Press=کمر و باسن به صندلی بچسبد؛ پایین‌تر از جایی که کمر بلند می‌شود نرو.
+Single-Leg Press=هر پا جدا؛ وزنهٔ کمتر و عدم تقارن را اصلاح می‌کند.
+Leg Extension=در بالا ۱ ثانیه مکث؛ با درد زانو وزنه را کم و دامنه را کوتاه کن.
+Walking Lunge=قدم‌ها بلند و تنه عمودی؛ زانوی عقب نزدیک زمین.
+Reverse Lunge=به عقب قدم بردار؛ فشار روی زانوی جلو کمتر از لانج رو به جلو است.
+Bulgarian Split Squat=پای عقب روی نیمکت و تنه کمی خم به جلو؛ وزن روی پای جلو.
+Smith Split Squat=فاصلهٔ پاها را طوری بگیر که زانوی جلو از پنجه جلوتر نرود.
+Step-Up=ارتفاع جعبه حدود زانو؛ با پای بالا بایست و از پای پایین کمک نگیر.
+Bodyweight Squat=برای یادگیری الگو و گرم‌کردن؛ پاشنه روی زمین بماند.
+Banded Squat=کش بالای زانو؛ زانوها را به بیرون هل بده تا باسن فعال شود.
+Pause Squat=۲ ثانیه مکث پایین؛ وزنهٔ کمتر و تکنیک بهتر؛ برای پیشرفته‌ها.
+Sissy Squat=زانوها جلو و بدن به عقب شیب دارد؛ فشار زیادی روی زانو می‌آورد، با دقت.
+Box Squat=روی جعبه بنشین و آرام بلند شو؛ کمر خنثی بماند. عمق ثابت و قابل‌تکرار می‌دهد.
+Romanian Deadlift=زانوها کمی خم و ثابت، لگن عقب و میله نزدیک پا؛ وقتی کمر گرد شد توقف کن.
+DB Romanian Deadlift=دمبل‌ها نزدیک ساق؛ برای یادگیری الگوی لولا ساده‌تر از هالتر است.
+Stiff-Leg Deadlift=پاها تقریباً صاف و دامنه کوتاه‌تر؛ کشش همسترینگ شدید است، با کنترل.
+Single-Leg RDL=پای عقب هم‌راستا با تنه و لگن‌ها موازی زمین؛ تعادل مهم است.
+Good Morning=میله روی تراپز و لگن عقب؛ وزنهٔ سبک و دامنهٔ کنترل‌شده.
+Lying Leg Curl=باسن به پد بچسبد و بلند نشود؛ برگشت آرام ۳ ثانیه‌ای.
+Seated Leg Curl=پد روی ران محکم باشد؛ نشستن همسترینگ را در حالت کشیده نگه می‌دارد.
+Standing Leg Curl=تنه ثابت و لگن بدون چرخش؛ هر پا جدا.
+Cable Leg Curl=مچ‌بند را ببند و کنترل در برگشت را حفظ کن.
+Band Leg Curl=کش را به جای ثابت ببند؛ برای خانه مناسب است.
+Slider Leg Curl=باسن بالا و پاها روی حوله یا اسلایدر؛ برگشت کنترل‌شده.
+Nordic Curl=تا جایی که می‌توانی آرام بیفت و بالا آمدن را با کمک دست انجام بده.
+Glute-Ham Raise=حرکت پیشرفته برای همسترینگ؛ تنه را در یک خط نگه دار.
+Barbell Hip Thrust=چانه کمی پایین، ساق عمودی در بالا و فشار با پاشنه؛ باسن را در بالا قفل کن.
+Machine Hip Thrust=کمربند روی تاج لگن و مکث در بالا.
+DB Hip Thrust=دمبل روی تاج لگن؛ پدی برای راحتی بگذار.
+Glute Bridge=کف پا روی زمین؛ لگن را بالا بیاور و در انتها باسن را فشار بده.
+Single-Leg Hip Thrust=لگن‌ها موازی بمانند و چرخش نداشته باشند.
+Banded Glute Bridge=کش بالای زانو؛ زانوها را به بیرون فشار بده.
+Cable Pull-Through=پشت به دستگاه و لولا با لگن؛ کمر خنثی و انقباض باسن در بالا.
+Sumo Deadlift=پاها عریض و پنجه‌ها به بیرون؛ تنه عمودی‌تر از ددلیفت معمولی.
+Reverse Hyperextension=لگن را با کنترل بالا بیاور و تاب نده؛ برای باسن و کمر مفید است.
+Cable Kickback=پا را به عقب بکش بدون قوس کمر؛ انقباض باسن را حس کن.
+Hip Abduction Machine=دامنهٔ کنترل‌شده و بدون پرتاب؛ تنهٔ کمی به جلو برای تأکید روی باسن.
+Banded Lateral Walk=زانوها کمی خم و گام‌های کوچک؛ کش را سفت نگه دار.
+Donkey Kick=کمر صاف و لگن بدون چرخش.
+Curtsy Lunge=پا را ضربدری پشت ببر؛ تعادل و باسن میانی را کار می‌دهد.
+Standing Calf Raise=پایین کشش کامل و بالا ۱ ثانیه مکث؛ دامنهٔ کامل مهم‌تر از وزنه است.
+Seated Calf Raise=زانو خم؛ سولئوس را بیشتر درگیر می‌کند.
+Leg Press Calf Raise=زانو صاف ولی قفل نشود؛ پایین کشش کامل.
+Single-Leg DB Calf Raise=به دیوار تکیه کن و روی پلهٔ کوچک؛ هر پا جدا.
+Smith Calf Raise=پنجه روی صفحه؛ مسیر ثابت و دامنهٔ کامل.
+Bodyweight Calf Raise=روی لبهٔ پله؛ تکرار بالا یا تک‌پا.
+Donkey Calf Raise=کمر خم و بار روی لگن؛ دامنهٔ بسیار خوبی دارد.
+Banded Calf Raise=کش روی پنجه؛ در بالا مکث.
+Tibialis Raise=پاشنه روی زمین و پنجه را بالا بیاور؛ تعادل ساق را حفظ می‌کند.
+Crunch=کمر پایین روی زمین بماند و سینه را به سمت لگن بیاور، نه گردن را.
+Cable Crunch=زانو بزن و با قفسه سینه به پایین خم شو؛ لگن ثابت.
+Machine Crunch=وزنه را با شکم ببر نه با دست و گردن.
+Reverse Crunch=لگن را از زمین بلند کن نه با تاب پاها؛ شکم پایینی.
+Sit-Up=کنترل‌شده بالا بیا؛ اگر کمر ناراحت شد به کرانچ برگرد.
+Decline Sit-Up=زاویهٔ کم شروع کن؛ شیب بیشتر فشار لگن را زیاد می‌کند.
+V-Up=دست و پا هم‌زمان به هم نزدیک می‌شوند؛ پیشرفته و نیازمند کنترل.
+Lying Leg Raise=کمر به زمین بچسبد؛ اگر قوس گرفت زانو را خم کن.
+Hanging Knee Raise=تاب نده و لگن را به سمت سینه بچرخان.
+Hanging Leg Raise=پاها صاف تا موازی زمین یا بالاتر؛ بدون تاب.
+Plank=بدن یک خط صاف، شکم و باسن سفت؛ ۳۰ تا ۶۰ ثانیه با کیفیت.
+Side Plank=لگن بالا و بدن در یک خط؛ پهلو را سفت نگه دار.
+Ab Wheel Rollout=از زانو شروع کن، کمر قوس نگیرد و فقط تا جایی برو که کنترل داری.
+Russian Twist=تنه عقب و ثابت؛ تنه را بچرخان نه فقط دست‌ها را.
+Bicycle Crunch=آرنج به زانوی مخالف و حرکت آرام؛ گردن را نکش.
+Cable Woodchop=از لگن و تنه بچرخ نه از دست؛ پاها ثابت.
+Pallof Press=ضد چرخش است و مرکز بدن را تقویت می‌کند؛ بدن در برابر کشش سیم‌کش مقاوم بماند.
+Dead Bug=کمر روی زمین چسبیده و دست و پای مخالف را آرام حرکت بده.
+Bird Dog=دست و پای مخالف را هم‌راستا با تنه دراز کن؛ لگن نچرخد.
+Hollow Hold=کمر چسبیده به زمین و دست‌ها و پاها بالا؛ اگر کمر بلند شد پاها را بالاتر ببر.
+Mountain Climber=شانه روی مچ؛ زانوها را سریع ولی کنترل‌شده بیاور.
+Dumbbell Side Bend=یک دمبل در یک دست؛ خم جانبی کوتاه و بدون تاب.
+Suitcase Carry=یک دست حمل می‌کند و تنه صاف می‌ماند؛ ضد خم شدن جانبی.`;
+TIPS.split('\n').forEach(l=>{const i=l.indexOf('='),e=EXS.find(x=>x.en===l.slice(0,i));if(e)e.tip=l.slice(i+1)});
+/* --- ۴) قالب‌های آمادهٔ برنامه --- */
+Object.assign(SPL,{CHT:['ch','ch','ch','tr','tr','tr'],BCK:['ba','ba','ba','tp','bi','bi'],SHD:['sh','sh','sh','sh','tp','ab'],ARM:['bi','bi','tr','tr','fo','ab']});
+Object.assign(DN,{CHT:'سینه و پشت‌بازو',BCK:'پشت و جلو‌بازو',SHD:'سرشانه و کول',ARM:'بازو و ساعد'});
+const TPL=[{n:'پوش / پول / لگ ۳ روزه',d:'برای متوسط و پیشرفته',keys:['PUSH','PULL','LEG']},{n:'پوش / پول / لگ ۶ روزه',d:'حجم بالا؛ برای باتجربه‌ها',keys:['PUSH','PULL','LEG','PUSH','PULL','LEG']},{n:'بالاتنه / پایین‌تنه ۴ روزه',d:'تعادل خوب حجم و ریکاوری',keys:['UP','LO','UP','LO']},{n:'تمام‌بدن ۳ روزه',d:'مناسب مبتدی‌ها',keys:['FBA','FBB','FBA']},{n:'تمام‌بدن ۲ روزه (حداقلی)',d:'وقتی زمان کم است',keys:['FBA','FBB']},{n:'تقسیم عضلانی ۵ روزه',d:'هر عضله یک روز مخصوص',keys:['CHT','BCK','LEG','SHD','ARM']},{n:'خانگی (وزن بدن و کش) ۳ روزه',d:'بدون باشگاه',keys:['FBA','FBB','FBA'],eq:['وزن بدن','کش مقاومتی']}];
+function genTpl(i){const t=TPL[i],p={...A,sessionsPerWeek:String(t.keys.length)};if(t.eq)p.equipment=t.eq;const pl=buildPlan(p,{keys:t.keys,name:t.n});pl.assume.push('قالب آماده: '+t.n+'؛ حرکات با پروفایل و محدودیت‌هایت شخصی‌سازی شد.');D.plans.push(pl);D.activePlan=pl.id;saveD();toast('قالب ساخته و فعال شد.');editPid=pl.id;go('pedit')}
+const _vPlans=vPlans;vPlans=()=>_vPlans()+`<section class="panel"><div class="section-head"><h3>قالب‌های آماده (یک‌کلیکی)</h3></div>${TPL.map((t,i)=>`<div class="ex tap" onclick="genTpl(${i})"><strong style="font-size:13px">${t.n}</strong><div class="mut sm">${t.d}</div></div>`).join('')}</section>`;
+/* --- ۵) چرخهٔ پیشرفت و دیلود خودکار --- */
+const PH=[{n:'هفتهٔ معرفی',rir:3},{n:'هفتهٔ اصلی',rir:2},{n:'هفتهٔ فشار',rir:1},{n:'هفتهٔ سبک (دیلود)',rir:4}];
+function weekInfo(pl){const w=pl.weeks||8,st=pl.start||(pl.createdAt||'').slice(0,10)||today(),cur=Math.max(1,Math.min(w,Math.floor(daysAgo(st)/7)+1)),pos=(cur-1)%4;return{cur,w,pos,...PH[pos]}}
+function effItem(pl,it){const w=weekInfo(pl),lr=recAvg(),dl=w.pos===3||(lr!=null&&lr<2.8),r={...it};if(dl){r.sets=Math.max(1,Math.round(it.sets*.6));r.rir=4}else{r.rir=w.rir;if(w.pos===2&&EXS[it.ex].comp)r.sets=Math.min(6,it.sets+1)}return r}
+function mesoLabel(pl){const w=weekInfo(pl),lr=recAvg();return 'هفتهٔ '+fa(w.cur)+' از '+fa(w.w)+' · '+w.n+(lr!=null&&lr<2.8&&w.pos!==3?' · دیلود خودکار (ریکاوری ضعیف)':'')}
+function shiftWeek(d){const pl=curPlan();if(d===0)pl.start=today();else{const s=new Date((pl.start||today())+'T12:00:00');s.setDate(s.getDate()-7*d);pl.start=iso(s)}saveD();render()}
+function mesoPanel(pl){const w=weekInfo(pl);return `<section class="panel"><div class="section-head"><h3>چرخهٔ پیشرفت (Periodization)</h3></div><div class="row" style="gap:4px">${Array.from({length:w.w},(_,i)=>`<div class="grow" style="height:24px;border-radius:6px;background:${i%4===3?'#4a7db5':'var(--accent)'};opacity:${i+1===w.cur?1:.3};outline:${i+1===w.cur?'2px solid #fff':'0'}"></div>`).join('')}</div><div class="mut sm" style="margin-top:8px">${mesoLabel(pl)} · RIR هدف ${fa(w.rir)}${w.pos===2?' · یک ست اضافه برای حرکات ترکیبی':''}${w.pos===3?' · حدود ۶۰٪ حجم':''}. هر ۴ هفته: معرفی، اصلی، فشار، دیلود. اگر ریکاوری ضعیف باشد دیلود خودکار اعمال می‌شود. افزایش وزنه در جلسات با پیشنهاد «افزایش بار» انجام می‌شود.</div><div class="row" style="margin-top:8px"><button class="btn btn-ghost btn-small" onclick="shiftWeek(-1)">← هفتهٔ قبل</button><button class="btn btn-ghost btn-small" onclick="shiftWeek(1)">هفتهٔ بعد →</button><button class="btn btn-ghost btn-small" onclick="shiftWeek(0)">شروع دوباره</button></div></section>`}
+/* --- ۷) ست‌های ویژه و کاردیو --- */
+function restFor(i){const x=sess.exs[i],n=sess.exs[i+1];return x.it.ss&&n&&n.it.ss===x.it.ss?15:x.it.rest}
+function cycT(i,j){const s=sess.exs[i].sets[j];s.t=({n:'w',w:'d',d:'n'})[s.t||'n'];render()}
+function warmGen(i){const x=sess.exs[i];if(x.sets.some(s=>s.t==='w')){toast('ست گرم‌کردنی قبلاً اضافه شده.');return}const b=num((x.sets.find(s=>s.t!=='w')||{}).w);if(!b){toast('ابتدا وزنهٔ ست اصلی را وارد کن.');return}const r=v=>String(Math.max(1,Math.round(b*v/2.5)*2.5));x.sets.unshift({w:r(.5),r:'8',rir:'',done:false,t:'w'},{w:r(.75),r:'4',rir:'',done:false,t:'w'});render()}
+function dropAdd(i){const x=sess.exs[i],l=x.sets.filter(s=>s.t!=='w').slice(-1)[0];x.sets.push({w:l&&num(l.w)?String(Math.round(num(l.w)*.75/2.5)*2.5):'',r:'',rir:'',done:false,t:'d'});render()}
+const CAR={walk:['پیاده‌روی',3.5],run:['دویدن',9],bike:['دوچرخه',7],ell:['الپتیکال',5],rope:['طناب‌زنی',11],swim:['شنا',7],row:['روئینگ',7]};
+function addCardio(){const t=$('#ct').value,m=num($('#cm').value);if(!m){toast('مدت را وارد کن.');return}D.cardio.push({date:today(),type:t,min:m,kcal:Math.round(CAR[t][1]*(num(A.weight)||70)*m/60)});saveD();toast('ثبت شد.');render()}
+function cardioPanel(){const wk=D.cardio.filter(c=>daysAgo(c.date)<7),mins=wk.reduce((a,c)=>a+c.min,0),kc=wk.reduce((a,c)=>a+c.kcal,0);return `<section class="panel"><div class="section-head"><h3>کاردیو</h3></div><div class="mut sm">۷ روز اخیر: ${fa(mins)} دقیقه · حدود ${fa(kc)} کیلوکالری (برآورد با MET)</div><div class="fields" style="margin-top:8px"><div class="field"><select id="ct">${Object.entries(CAR).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></div><div class="field"><input id="cm" inputmode="numeric" placeholder="دقیقه"></div></div><button class="btn btn-secondary btn-block" style="margin-top:8px" onclick="addCardio()">ثبت کاردیو</button>${D.cardio.slice(-4).reverse().map(c=>`<div class="detail-row"><span>${CAR[c.type]?.[0]||c.type} · ${fd(c.date)}</span><strong>${fa(c.min)} د · ${fa(c.kcal)} kcal</strong></div>`).join('')}</section>`}
+/* --- ۱۰) خروجی --- */
+function dl(name,text,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function csvLogs(){const r=[['تاریخ','جلسه','حرکت','ست','وزنه','تکرار','RIR','نوع','e1RM']];D.logs.forEach(l=>l.exs.forEach(x=>x.sets.forEach((s,k)=>r.push([l.date,l.name,EXS[x.id]?.fa,k+1,s.w,s.r,s.rir,s.warm?'گرم‌کردن':s.drop?'دراپ':'اصلی',Math.round(e1(num(s.w),num(s.r))*10)/10]))));dl('iron-library-logs-'+today()+'.csv','\ufeff'+r.map(a=>a.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
+function csvMetrics(){const r=[['تاریخ','وزن','کمر','بازو','سینه']];D.metrics.forEach(m=>r.push([m.date,m.weight,m.waist,m.arm,m.chest]));dl('iron-library-body-'+today()+'.csv','\ufeff'+r.map(a=>a.join(',')).join('\n'),'text/csv')}
+function planText(pl){return pl.name+' — '+mesoLabel(pl)+'\n'+pl.days.map(d=>'\n'+d.name+'\n'+d.items.map((it,k)=>fa(k+1)+'. '+EXS[it.ex].fa+(it.ss?' [سوپرست '+it.ss+']':'')+' — '+fa(it.sets)+'×'+fa(it.rmin)+'-'+fa(it.rmax)+' · استراحت '+fa(it.rest)+'ث · RIR '+fa(it.rir)+(it.w?' · '+it.w+'kg':'')+(it.note?' · '+it.note:'')).join('\n')).join('\n')}
+function sharePlan(){const t=planText(curPlan());if(navigator.share)navigator.share({title:curPlan().name,text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('متن برنامه کپی شد.'));else toast('مرورگر اجازهٔ کپی نمی‌دهد.')}
+function printPlan(){const pl=curPlan();$('#print').innerHTML=`<h1>${esc(pl.name)} — ${esc(A.name)}</h1><div>${mesoLabel(pl)} · تاریخ ${new Date().toLocaleDateString('fa-IR')}</div>`+pl.days.map(d=>`<h2>${esc(d.name)}</h2><table><tr><th>#</th><th>حرکت</th><th>ست×تکرار</th><th>استراحت</th><th>RIR</th><th>تمپو</th><th>وزنه</th><th>یادداشت</th></tr>${d.items.map((it,k)=>`<tr><td>${fa(k+1)}</td><td>${esc(EXS[it.ex].fa)}${it.ss?' ['+esc(it.ss)+']':''}</td><td>${fa(it.sets)}×${fa(it.rmin)}-${fa(it.rmax)}</td><td>${fa(it.rest)}ث</td><td>${fa(it.rir)}</td><td>${esc(it.tempo)}</td><td>${esc(it.w)}</td><td>${esc(it.note)}</td></tr>`).join('')}</table>`).join('');setTimeout(()=>window.print(),150)}
+const _vPE=vPEdit;vPEdit=()=>{const h=_vPE(),pl=curPlan();if(!pl)return h;return mesoPanel(pl)+h+`<section class="panel"><div class="section-head"><h3>خروجی برنامه</h3></div><div class="row" style="flex-wrap:wrap"><button class="btn btn-secondary btn-small" onclick="printPlan()">🖨 چاپ / PDF</button><button class="btn btn-secondary btn-small" onclick="sharePlan()">📤 اشتراک متن</button></div><div class="mut sm" style="margin-top:6px">در پنجرهٔ چاپ گزینهٔ «ذخیره به‌صورت PDF» را انتخاب کن.</div></section>`};
+const _vProg=vProg;vProg=()=>_vProg()+cardioPanel()+`<section class="panel"><div class="section-head"><h3>خروجی داده</h3></div><div class="row" style="flex-wrap:wrap"><button class="btn btn-secondary btn-small" onclick="csvLogs()">⬇ CSV جلسات</button><button class="btn btn-secondary btn-small" onclick="csvMetrics()">⬇ CSV بدن</button></div></section>`;
+/* --- ۸) مربی عمیق‌تر: پیشنهاد قابل‌اعمال و گزارش هفتگی --- */
+let PROPS=[];
+function buildProps(){const pl=activePlan(),o=[];if(!pl)return o;const c=ctxFor(A);
+ pl.days.forEach((d,di)=>d.items.forEach((it,j)=>{const e=EXS[it.ex],h=exHist(it.ex);if(h.length<2)return;const L=h[h.length-1],s=suggestW(it.ex,it);
+  if(L.r>=it.rmax&&(L.rir==null||L.rir<=2)&&s)o.push({k:'w',di,j,v:s.w,t:e.fa+': وزنهٔ هدف به '+fn(s.w)+' کیلو افزایش یابد'});
+  else if(h.length>=4&&stagnant(h)&&(recAvg()==null||recAvg()>=3)){const al=alternatives(it.ex,c),a=al.find(x=>x.pt===e.pt)||al[0];if(a)o.push({k:'swap',di,j,v:a.id,t:e.fa+': ۴ جلسه توقف با ریکاوری مناسب → جایگزینی با '+a.fa})}}));
+ const pv=planVol(pl);c.pri.forEach(m=>{if((pv[m]||0)<10)for(let di=0;di<pl.days.length;di++){const j=pl.days[di].items.findIndex(x=>EXS[x.ex].pm===m&&x.sets<5);if(j>=0){o.push({k:'sets',di,j,v:pl.days[di].items[j].sets+1,t:M[m]+': حجم هفتگی برنامه ('+fn(pv[m]||0)+' ست) کم است → یک ست به '+EXS[pl.days[di].items[j].ex].fa+' اضافه شود'});break}}});return o}
+function applyOne(p){const pl=activePlan();if(!pl)return false;const d=pl.days[p.di];if(!d)return false;if(p.k==='add'){d.items.push(newItem(p.v));return true}const it=d.items[p.j];if(!it)return false;if(p.k==='w')it.w=String(p.v);else if(p.k==='swap'){it.ex=p.v;it.tempo=TECH[EXS[p.v].pt].tempo;it.why=['جایگزین‌شده توسط مربی']}else if(p.k==='sets')it.sets=p.v;else if(p.k==='reps'){it.rmin=p.v[0];it.rmax=p.v[1]}else if(p.k==='rm')d.items.splice(p.j,1);return true}
+function applyProp(i){const p=PROPS[i];if(!p)return;if(applyOne(p)){PROPS.splice(i,1);if(p.k==='rm'||p.k==='add')PROPS=PROPS.filter(q=>q.di!==p.di);saveD();toast('اعمال شد.')}else toast('این پیشنهاد دیگر قابل اعمال نیست.');render()}
+function applyAll(){const r=PROPS.filter(p=>p.k==='rm').sort((a,b)=>b.j-a.j),o=PROPS.filter(p=>p.k!=='rm');let n=0;[...o,...r].forEach(p=>{if(applyOne(p))n++});PROPS=[];saveD();toast(fa(n)+' تغییر اعمال شد.');render()}
+function getProps(){PROPS=buildProps();toast(PROPS.length?fa(PROPS.length)+' پیشنهاد آماده است.':'فعلاً پیشنهاد جدیدی ندارم؛ جلسات بیشتری ثبت کن.');render()}
+async function propsAI(){if(!S.key){toast('کلید API لازم است.');openSettings();return}const pl=activePlan();if(!pl){toast('ابتدا برنامه‌ای فعال کن.');return}if(busy)return;busy=true;render();
+ try{const c=ctxFor(A),pool=EXS.filter(e=>allowed(e,c)),idx=pl.days.map((d,di)=>'روز '+di+': '+d.items.map((it,j)=>j+'='+it.ex+':'+EXS[it.ex].fa+' '+it.sets+'×'+it.rmin+'-'+it.rmax).join(' | ')).join('\n');
+  const u=`برنامهٔ فعال را با توجه به داده‌ها بازبینی کن و حداکثر ۶ تغییر کم‌ریسک و مستند پیشنهاد بده. فقط اگر دلیل از داده‌ها مشخص است تغییر بده؛ پیش از تعویض حرکت پیشرفت‌دار، عوامل تکنیک/حجم/شدت/ریکاوری را در نظر بگیر.\n${coachCtx()}\n\nساختار برنامه (روز، آیتم=id:نام):\n${idx}\n\nحرکات مجاز برای swap/add (id|نام|عضله): ${pool.map(e=>e.id+'|'+e.fa+'|'+M[e.pm]).join('؛ ')}\n\nخروجی فقط JSON: {"summary":"","changes":[{"type":"sets|swap|reps|weight|remove|add","day":0,"item":0,"id":0,"value":3,"min":6,"max":10,"why":""}]}`;
+  const t=await llm([{role:'user',content:u}],SYS,3000),m=t.match(/\{[\s\S]*\}/);if(!m)throw new Error('پاسخ JSON نبود');const j=JSON.parse(m[0]),ok=new Set(pool.map(e=>e.id));PROPS=[];
+  (j.changes||[]).slice(0,8).forEach(ch=>{const di=+ch.day,jj=+ch.item,it=pl.days[di]?.items[jj],w=String(ch.why||'').slice(0,160);
+   if(ch.type==='add'&&ok.has(+ch.id)&&pl.days[di])PROPS.push({k:'add',di,j:-1,v:+ch.id,t:'افزودن '+EXS[+ch.id].fa+' به '+pl.days[di].name+' — '+w});
+   else if(!it)return;else if(ch.type==='sets'&&+ch.value>=1&&+ch.value<=6)PROPS.push({k:'sets',di,j:jj,v:+ch.value,t:EXS[it.ex].fa+': تعداد ست ← '+fa(+ch.value)+' — '+w});
+   else if(ch.type==='swap'&&ok.has(+ch.id)&&EXS[+ch.id].pm===EXS[it.ex].pm)PROPS.push({k:'swap',di,j:jj,v:+ch.id,t:EXS[it.ex].fa+' ← '+EXS[+ch.id].fa+' — '+w});
+   else if(ch.type==='reps'&&+ch.min>=1&&+ch.max>=+ch.min&&+ch.max<=40)PROPS.push({k:'reps',di,j:jj,v:[+ch.min,+ch.max],t:EXS[it.ex].fa+': تکرار ← '+fa(+ch.min)+'–'+fa(+ch.max)+' — '+w});
+   else if(ch.type==='weight'&&num(ch.value)>0)PROPS.push({k:'w',di,j:jj,v:num(ch.value),t:EXS[it.ex].fa+': وزنهٔ هدف ← '+fn(num(ch.value))+' کیلو — '+w});
+   else if(ch.type==='remove')PROPS.push({k:'rm',di,j:jj,t:'حذف '+EXS[it.ex].fa+' — '+w})});
+  D.chat.push({r:'a',t:'خلاصهٔ بازبینی: '+String(j.summary||'')+'\n('+fa(PROPS.length)+' پیشنهاد معتبر در بالای صفحه است؛ هر کدام را خودت تأیید کن.)'});saveD();busy=false;render()}
+ catch(e){busy=false;render();toast('خطا: '+e.message)}}
+function weeklyText(){const per=num(A.sessionsPerWeek)||3,wk=D.logs.filter(l=>daysAgo(l.date)<7),v=volume(7),prs=wk.reduce((a,l)=>a+(l.prs||[]).length,0),ra=recAvg(),low=Object.keys(M).filter(m=>(v[m]||0)<6&&m!=='fo'&&m!=='tp').map(m=>M[m]),cm=D.cardio.filter(c=>daysAgo(c.date)<7).reduce((a,c)=>a+c.min,0),mt=D.metrics.filter(m=>num(m.weight)).sort((a,b)=>a.date<b.date?-1:1),pl=activePlan(),ins=insights(A).filter(i=>i.l>=2);
+ let s='گزارش هفتگی ('+fd(today())+')\n• جلسات: '+fa(wk.length)+' از '+fa(per)+' هدف\n• رکوردهای جدید: '+fa(prs)+'\n• ریکاوری: '+(ra==null?'ثبت نشده':fn(ra)+' از ۵')+'\n• کاردیو: '+fa(cm)+' دقیقه';
+ if(mt.length>1)s+='\n• وزن: '+fn(num(mt[mt.length-1].weight)-num(mt[mt.length-2].weight))+' کیلو نسبت به ثبت قبلی';if(pl)s+='\n• چرخه: '+mesoLabel(pl);if(low.length&&wk.length>1)s+='\n• حجم کم (زیر ۶ ست): '+low.join('، ');
+ s+='\n\nتمرکز هفتهٔ بعد: '+(ins[0]?ins[0].t+' — '+ins[0].m:wk.length<per?'منظم‌تر شدن جلسات به‌سمت هدف '+fa(per)+' جلسه':'ادامهٔ روند فعلی و ثبت دقیق وزنه‌ها');return s}
+function autoWeekly(){if(!D.weekly)D.weekly=[];const last=D.weekly.slice(-1)[0];if(D.logs.some(l=>daysAgo(l.date)<7)&&(!last||daysAgo(last.date)>=7)){D.weekly.push({date:today(),text:weeklyText()});D.weekly=D.weekly.slice(-12);saveD()}}
+async function weeklyAI(){if(!S.key){toast('کلید API لازم است.');openSettings();return}if(busy)return;busy=true;render();try{const a=await llm([{role:'user',content:'گزارش هفتگی محلی:\n'+weeklyText()+'\n\nبر اساس همین داده‌ها یک تحلیل هفتگی کوتاه (۱۲۰ تا ۱۸۰ کلمه) بنویس: ۱) آنچه خوب بود ۲) یک ریسک یا مشکل ۳) سه اقدام مشخص برای هفتهٔ بعد.\n'+coachCtx()}],SYS,1200);D.weekly.push({date:today(),text:a,ai:1});D.weekly=D.weekly.slice(-12);saveD()}catch(e){toast('خطا: '+e.message)}busy=false;render()}
+function propsHTML(){return PROPS.length?`<section class="panel"><div class="section-head"><h3>پیشنهاد تغییر برنامه</h3><button class="btn btn-primary btn-small" onclick="applyAll()">اعمال همه</button></div>${PROPS.map((p,i)=>`<div class="ex"><div class="sm">${esc(p.t)}</div><div class="row" style="margin-top:6px"><button class="btn btn-secondary btn-small" onclick="applyProp(${i})">اعمال</button><button class="btn btn-ghost btn-small" onclick="PROPS.splice(${i},1);render()">رد</button></div></div>`).join('')}</section>`:''}
+const wkPanel=()=>{const w=(D.weekly||[]).slice(-1)[0];return w?`<section class="panel"><div class="section-head"><h3>گزارش هفتگی ${w.ai?'(هوش مصنوعی)':''}</h3><span class="tag">${fd(w.date)}</span></div><div class="bub a" style="margin:0">${esc(w.text)}</div></section>`:''};
+const _vCoach=vCoach;vCoach=()=>_vCoach().replace('</section>','</section>'+propsHTML()+wkPanel()+`<section class="panel"><div class="section-head"><h3>اقدامات مربی</h3></div><div class="row" style="flex-wrap:wrap"><button class="btn btn-secondary btn-small" onclick="getProps()">🔧 پیشنهاد تغییر (محلی)</button><button class="btn btn-secondary btn-small" onclick="propsAI()" ${busy?'disabled':''}>✨ پیشنهاد تغییر با AI</button><button class="btn btn-secondary btn-small" onclick="D.weekly.push({date:today(),text:weeklyText()});saveD();render()">📋 گزارش هفتگی</button><button class="btn btn-secondary btn-small" onclick="weeklyAI()" ${busy?'disabled':''}>✨ تحلیل هفتگی AI</button></div></section>`);
+const _vHome=vHome;vHome=()=>{const w=(D.weekly||[]).slice(-1)[0];return _vHome()+(w&&daysAgo(w.date)<7?wkPanel():'')};
+/* --- ۹) نقشهٔ دقیق عضلات --- */
+const E2=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/><ellipse cx="${160-x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
+const SUB=[['ch1','ch','f','سینه بالایی (دستهٔ ترقوه‌ای)','با پرس شیب‌دار و فلای پایین‌به‌بالا بیشتر درگیر می‌شود.',/شیب‌دار|پایین به بالا/,'<path d="M62,66 Q80,60 98,66 L97,77 Q80,73 63,77Z"/>'],
+['ch2','ch','f','سینه میانی و پایینی (دستهٔ جناغی)','در پرس تخت، شیب‌منفی، دیپ و کراس‌اور بیشتر فعال است.',/تخت|منفی|دیپ|کراس|پک|فلای|شنا/,'<path d="M63,77 Q80,73 97,77 L95,92 Q80,98 65,92Z"/>'],
+['sf','sh','f','سرشانهٔ جلویی','در پرس‌ها و نشر جلو فعال است و در تمرین سینه هم زیاد کار می‌کند.',/پرس سرشانه|جلو/,E2(54,64,7,9)],
+['sl','sh','f','سرشانهٔ جانبی','عامل اصلی پهنای شانه؛ با نشر جانب هدف گرفته می‌شود.',/جانب|پرس سرشانه|آرنولد/,E2(45,72,6,9)],
+['bi','bi','f','دوسر بازو','خم کردن آرنج و چرخاندن کف دست؛ در حرکات کشش هم کمک می‌کند.',/./,E2(40,102,7,16)],
+['ff','fo','f','خم‌کننده‌های ساعد','قدرت گرفتن و خم کردن مچ.',/مچ دست|کشاورز|آویزان/,E2(34,140,6,18)],
+['ab','ab','f','راست شکمی','خم کردن تنه و ثبات ستون فقرات.',/کرانچ|پا|پلانک|چرخ|هالو/,'<rect x="71" y="96" width="18" height="52" rx="6"/>'],
+['ob','ab','f','مایل‌های شکم','چرخش و خم جانبی تنه.',/چرخش|وودچاپر|جانبی|دوچرخه|پالوف/,E2(62,122,5,22)],
+['sr','ch','f','دندانه‌ای قدامی','نگه‌داشتن کتف و کمک در فشار و شنا.',/شنا|پرس/,E2(55,94,4,9)],
+['rf','qu','f','رکتوس فموریس','وسط ران؛ زانو را صاف و لگن را خم می‌کند.',/جلوپا|اسکوات|پرس پا|لانج/,E2(70,198,6,34)],
+['vl','qu','f','پهن خارجی','بخش بیرونی چهارسر؛ در اسکوات و پرس پا درگیر است.',/اسکوات|پرس پا|هاک/,E2(58,202,6,32)],
+['vm','qu','f','پهن داخلی (قطره اشک)','نزدیک زانو؛ در دامنهٔ عمیق و جلوپا فعال‌تر است.',/جلوپا|مکث|اسکوات/,E2(73,234,5,14)],
+['ad','qu','f','نزدیک‌کننده‌های ران','نزدیک کردن ران‌ها و ثبات لگن.',/سومو|لانج|بلغاری/,E2(77,214,3,18)],
+['ti','ca','f','درشت‌نی قدامی','بالا آوردن پنجه و تعادل ساق.',/پنجه/,E2(62,292,5,26)],
+['tu','tp','b','کول (ذوزنقهٔ بالایی)','بالا بردن کتف؛ در شراگ و ددلیفت درگیر است.',/شراگ|رک|ددلیفت/,'<polygon points="66,42 94,42 106,58 80,66 54,58"/>'],
+['tm','tp','b','ذوزنقهٔ میانی و پایینی','ثبات کتف و نشستن شانه در حرکات کشش.',/خلفی|فیس|پول|زیربغل/,'<polygon points="71,66 89,66 86,94 74,94"/>'],
+['rd','sh','b','سرشانهٔ خلفی','کشیدن بازو به عقب؛ برای سلامت شانه مهم است.',/خلفی/,E2(50,68,8,9)],
+['it','ba','b','ایفراسپاناتوس و ترس','چرخش و ثبات شانه.',/فیس|خلفی|لت/,E2(62,78,8,6)],
+['la','ba','b','لت (پهن‌ترین پشتی)','کشیدن بازو به پایین و عقب؛ پهنای پشت.',/لت|بارفیکس|پول‌داون|زیربغل/,'<path d="M54,84 L72,88 L72,126 L58,120Z"/><path d="M106,84 L88,88 L88,126 L102,120Z"/>'],
+['er','ba','b','راست‌کنندهٔ ستون فقرات','ثبات و صاف نگه‌داشتن کمر.',/ددلیفت|هایپر|گود|رومانیایی/,E2(76,120,3,24)],
+['trl','tr','b','سه‌سر (سر بلند)','با حرکات بالای سر بیشتر کشیده می‌شود.',/بالای سر|خوابیده/,E2(44,98,5,16)],
+['trs','tr','b','سه‌سر (سر جانبی و داخلی)','در پوش‌داون و پرس دست‌جمع غالب است.',/سیم‌کش|پرس دست|دیپ|کیک/,E2(36,104,4,14)],
+['fe','fo','b','باز‌کننده‌های ساعد','باز کردن مچ و انگشتان.',/معکوس/,E2(34,140,6,18)],
+['gm','gl','b','گلوتئوس ماکسیموس','قوی‌ترین عضلهٔ باسن؛ باز کردن لگن.',/هیپ|ددلیفت|پول‌ثرو|بریج/,E2(68,154,11,13)],
+['gd','gl','b','گلوتئوس مدیوس','ثبات لگن و ابداکشن.',/ابداکشن|جانبی|کرتسی|کیک/,E2(54,142,6,8)],
+['hb','ha','b','دوسر رانی (خارجی)','خم کردن زانو و باز کردن لگن.',/پشت‌پا|رومانیایی|ددلیفت/,E2(58,208,5,34)],
+['hs','ha','b','نیم‌وتری و نیم‌غشایی (داخلی)','همراه دوسر رانی در خم‌کردن زانو و لولا.',/پشت‌پا|رومانیایی|ددلیفت|نوردیک/,E2(71,208,5,34)],
+['gc','ca','b','دوقلو (گاستروکنمیوس)','ساق بیرون‌زده؛ با زانوی صاف بهتر هدف می‌گیرد.',/ایستاده|پرس پا|خر|تک‌پا/,E2(66,286,7,22)],
+['so','ca','b','نعلی (سولئوس)','زیر دوقلو؛ با زانوی خم بهتر هدف می‌گیرد.',/نشسته/,E2(66,312,5,10)]];
+let selS=null;
+function vAnat(){const s=SUB.find(x=>x[0]===selS),sil='<circle cx="80" cy="24" r="16" fill="#2a303b"/><path d="M52,44 Q80,38 108,44 L118,68 L112,150 L104,170 L56,170 L48,150 L42,68Z" fill="#232a33"/><path d="M42,62 L28,84 L24,152 L36,154 L44,100Z M118,62 L132,84 L136,152 L124,154 L116,100Z" fill="#232a33"/><path d="M56,168 L50,324 L70,326 L80,196 L90,326 L110,324 L104,168Z" fill="#232a33"/>';
+ const side=v=>`<g ${v==='b'?'transform="translate(160,0)"':''}>${sil}${SUB.filter(x=>x[2]===v).map(x=>`<g class="muscle ${selS===x[0]?'sel':''}" onclick="selS='${x[0]}';selM='${x[1]}';render()">${x[6]}</g>`).join('')}</g>`;
+ const l=s?EXS.filter(e=>(e.dist[s[0]]||0)>=8).sort((a,b)=>b.dist[s[0]]-a.dist[s[0]]):[];
+ return `<section class="hero"><div class="eyebrow">آناتومی</div><h2>نقشهٔ دقیق عضلات</h2><p>روی هر بخش بزن تا نقش و حرکات مرتبط را ببینی. تصویر شماتیک است.</p></section><section class="panel"><svg viewBox="0 0 320 340" style="width:100%;height:auto">${side('f')}${side('b')}<text x="80" y="336" font-size="11" fill="#9aa3af" text-anchor="middle">جلو</text><text x="240" y="336" font-size="11" fill="#9aa3af" text-anchor="middle">پشت</text></svg></section>
+${s?`<section class="panel"><div class="section-head"><h3>${s[3]}</h3><span class="tag g">${M[s[1]]}</span></div><p class="mut">${s[4]}</p><div class="mut sm">${MI[s[1]]}</div><h4>بیشترین سهم فشار روی این بخش (درصد)</h4><div>${l.slice(0,14).map(e=>`<span class="tag ${e.dist[s[0]]>=30?'g':''}" style="cursor:pointer" onclick="showEx(${e.id})">${esc(e.fa)} ${fa(e.dist[s[0]])}٪</span>`).join('')}</div><button class="btn btn-primary btn-block" style="margin-top:10px" onclick="libF={q:'',m:'${s[1]}',e:'',l:'',t:''};go('lib')">همهٔ حرکات ${M[s[1]]}</button></section>`:''}`}
+
+/* ===== PWA ===== */
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn('SW',e)))}
+if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{})}
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;showInstall()});
+window.addEventListener('appinstalled',()=>{deferredInstall=null;const b=document.getElementById('instBtn');if(b)b.remove();toast('اپ نصب شد.')});
+function showInstall(){if(document.getElementById('instBtn'))return;const b=document.createElement('button');b.id='instBtn';b.className='btn btn-primary';b.style.cssText='position:fixed;top:12px;left:12px;z-index:25;padding:8px 12px;font-size:11px;box-shadow:0 6px 20px #0008';b.textContent='⬇ نصب اپ';b.onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice.catch(()=>{});deferredInstall=null;b.remove()};document.body.appendChild(b)}
+const isiOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(isiOS&&!standalone){const f=document.querySelector('.footer-note');if(f)f.insertAdjacentHTML('beforebegin','<div class="notice info">برای نصب روی آیفون: در Safari دکمهٔ اشتراک‌گذاری را بزن و «Add to Home Screen» را انتخاب کن.</div>')}
+
+/* ===== نسخهٔ ۲.۱: سهم فشار روی بخش‌های هر عضله ===== */
+SUB.push(['bb','bi','f','براکیالیس','زیر دوسر؛ خم‌کردن آرنج در هر وضعیت دست و عامل ضخامت بازو.',/چکشی|معکوس/,E2(36,120,4,10)],['abl','ab','f','راست شکمی (پایینی)','بخش پایینی شکم؛ با بالا آوردن لگن و پاها بیشتر فعال می‌شود.',/پا|معکوس|زانو/,'<rect x="71" y="124" width="18" height="24" rx="6"/>']);
+{const a=SUB.find(x=>x[0]==='ab');a[3]='راست شکمی (بالایی)';a[6]='<rect x="71" y="96" width="18" height="26" rx="6"/>'}
+const PART={};SUB.forEach(x=>PART[x[0]]={name:x[3],parent:x[1]});
+const HUE={ch:2,ba:215,sh:42,bi:152,tr:268,fo:322,qu:24,ha:176,gl:296,ca:200,ab:84,tp:188};
+const PCOL={};{const cnt={};SUB.forEach(x=>{const p=x[1],i=cnt[p]=(cnt[p]??-1)+1;PCOL[x[0]]=`hsl(${HUE[p]},${p==='ca'?35:72}%,${[60,46,72,36][i%4]}%)`})}
+const DR=[
+[/^(Barbell Bench Press|Dumbbell Bench Press|Neutral-Grip DB Press|Machine Chest Press|Smith Machine Bench Press|DB Floor Press|Band Chest Press)$/,'ch2:38,ch1:15,sf:17,trs:15,trl:8,sr:7'],
+[/^(Incline Barbell Press|Incline Dumbbell Press|Incline Machine Press)$/,'ch1:38,ch2:17,sf:24,trs:12,trl:6,sr:3'],
+[/^Decline Barbell Press$/,'ch2:48,ch1:7,sf:8,trs:22,trl:10,sr:5'],
+[/^Dumbbell Fly$/,'ch2:46,ch1:24,sf:17,sr:6,bi:7'],[/^Incline Dumbbell Fly$/,'ch1:44,ch2:26,sf:18,sr:5,bi:7'],
+[/^Cable Crossover$/,'ch2:52,ch1:18,sf:14,sr:8,bi:8'],[/^Low-to-High Cable Fly$/,'ch1:46,ch2:28,sf:16,sr:5,bi:5'],
+[/^(Cable Bench Fly|Pec Deck Fly)$/,'ch2:48,ch1:23,sf:16,sr:7,bi:6'],
+[/^(Push-Up|Banded Push-Up)$/,'ch2:33,ch1:14,sf:17,trs:15,trl:8,sr:8,ab:5'],[/^Decline Push-Up$/,'ch1:28,ch2:22,sf:24,trs:12,trl:6,sr:8'],
+[/^Chest Dip$/,'ch2:42,ch1:8,sf:12,trs:20,trl:12,sr:6'],[/^Dumbbell Pullover$/,'ch2:28,ch1:8,la:30,trl:20,sr:8,rd:6'],
+[/^Pull-Up$/,'la:45,it:8,tm:10,rd:6,bi:15,bb:6,ff:6,ab:4'],[/^Chin-Up$/,'la:38,bi:24,bb:8,tm:9,it:6,ff:6,ab:4,rd:5'],
+[/^(Assisted Pull-Up|Lat Pulldown|Close-Grip Lat Pulldown|Single-Arm Pulldown|Band Pulldown)$/,'la:52,it:8,tm:10,rd:6,bi:12,bb:5,ff:7'],
+[/^Reverse-Grip Pulldown$/,'la:46,bi:22,bb:8,tm:8,it:6,ff:6,rd:4'],
+[/^(Seated Cable Row|Machine Row|T-Bar Row|Smith Machine Row|Band Row)$/,'la:30,tm:22,it:10,rd:10,bi:12,bb:4,er:8,ff:4'],
+[/^Chest-Supported DB Row$/,'la:32,tm:26,it:12,rd:12,bi:12,bb:4,ff:2'],
+[/^Barbell Bent-Over Row$/,'er:12,la:26,tm:20,it:8,rd:8,bi:10,hb:6,ff:5,gm:5'],[/^Yates Row$/,'er:12,la:26,tm:18,it:8,rd:8,bi:14,hb:5,ff:5,gm:4'],
+[/^(One-Arm Dumbbell Row|Single-Arm Cable Row)$/,'la:38,tm:16,it:10,rd:8,bi:12,bb:4,er:4,ff:4,ob:4'],
+[/^Inverted Row$/,'la:26,tm:24,it:10,rd:12,bi:12,bb:4,ab:8,ff:4'],[/^Straight-Arm Pulldown$/,'la:62,trl:14,it:10,ch2:6,ab:8'],
+[/^Back Extension$/,'er:42,gm:28,hb:14,hs:10,tm:6'],[/^Conventional Deadlift$/,'gm:20,er:16,hb:11,hs:8,vl:8,vm:8,rf:4,tu:7,la:6,tm:5,ff:7'],
+[/^Rack Pull$/,'er:20,tu:15,gm:18,tm:10,la:8,hb:8,hs:5,ff:8,vl:4,vm:4'],[/^Sumo Deadlift$/,'gm:22,ad:12,vl:10,vm:10,hb:9,hs:6,er:12,tu:5,la:4,ff:6,rf:4'],
+[/^(Barbell Shrug|Dumbbell Shrug|Smith Shrug)$/,'tu:70,tm:15,ff:10,sl:5'],[/^Upright Row$/,'sl:36,tu:24,sf:10,bi:10,bb:6,tm:8,ff:6'],
+[/^(Standing Overhead Press|Seated Barbell Press|Seated DB Shoulder Press|Machine Shoulder Press|Smith Shoulder Press)$/,'sf:38,sl:26,trs:12,trl:8,tu:8,sr:5,ch1:3'],
+[/^Arnold Press$/,'sf:42,sl:24,trs:11,trl:7,tu:8,sr:5,ch1:3'],[/^Push Press$/,'sf:30,sl:20,trs:10,trl:6,vl:10,vm:6,gm:8,tu:5,ab:5'],
+[/^Pike Push-Up$/,'sf:40,sl:22,trs:14,trl:8,tu:8,sr:8'],
+[/^(Dumbbell Lateral Raise|Cable Lateral Raise|Machine Lateral Raise|Band Lateral Raise)$/,'sl:66,sf:10,tu:12,rd:6,it:6'],
+[/^(Dumbbell Front Raise|Cable Front Raise)$/,'sf:62,sl:14,ch1:14,tu:6,sr:4'],
+[/^(Bent-Over Rear Delt Fly|Cable Rear Delt Fly|Reverse Pec Deck)$/,'rd:56,tm:18,it:12,sl:6,tu:4,la:4'],
+[/^Face Pull$/,'rd:38,it:20,tm:20,tu:8,sl:6,bi:4,ff:4'],[/^Band Pull-Apart$/,'rd:40,tm:28,it:14,tu:8,ff:5,sl:5'],
+[/^(Barbell Curl|EZ-Bar Curl|Alternating DB Curl|Cable Curl|Band Curl)$/,'bi:64,bb:20,ff:14,sf:2'],[/^(Hammer Curl|Cable Rope Hammer Curl)$/,'bb:34,bi:36,ff:28,sf:2'],
+[/^(Preacher Curl|Single-Arm DB Preacher Curl|Machine Preacher Curl|Spider Curl)$/,'bi:68,bb:21,ff:11'],
+[/^(Concentration Curl|Incline DB Curl)$/,'bi:72,bb:18,ff:10'],[/^Zottman Curl$/,'bi:42,bb:24,ff:32,fe:2'],[/^Reverse Curl$/,'bb:36,ff:34,fe:16,bi:14'],
+[/^(Triceps Pushdown|Rope Pushdown|Band Pushdown|Machine Triceps Extension)$/,'trs:58,trl:34,ff:8'],[/^Reverse-Grip Pushdown$/,'trs:55,trl:30,ff:10,fe:5'],
+[/^(Overhead Cable Extension|Overhead DB Extension)$/,'trl:55,trs:40,ff:5'],[/^(Skull Crusher|Lying DB Extension)$/,'trl:42,trs:53,ff:5'],
+[/^DB Triceps Kickback$/,'trs:55,trl:40,rd:5'],[/^Close-Grip Bench Press$/,'trs:28,trl:12,ch2:26,ch1:8,sf:20,sr:6'],
+[/^Triceps Dip$/,'trs:34,trl:20,ch2:25,sf:14,sr:4,ch1:3'],[/^Bench Dip$/,'trs:38,trl:22,sf:22,ch2:14,sr:4'],[/^Machine Dip$/,'trs:38,trl:22,ch2:24,sf:12,ch1:4'],
+[/^Diamond Push-Up$/,'trs:38,trl:17,ch2:20,sf:16,sr:6,ch1:3'],
+[/^(Barbell Wrist Curl|Cable Wrist Curl)$/,'ff:94,fe:6'],[/^Reverse Wrist Curl$/,'fe:90,ff:10'],[/^DB Pronation-Supination$/,'ff:45,fe:35,bb:10,bi:10'],
+[/^Dead Hang$/,'ff:62,la:14,tm:8,it:8,ab:8'],[/^Farmer's Walk$/,'ff:30,tu:20,ob:14,er:12,gm:8,gd:8,ab:8'],
+[/^Barbell Back Squat$/,'gm:22,vl:15,vm:15,rf:8,ad:10,hb:4,hs:4,er:12,ab:10'],[/^Front Squat$/,'vl:18,vm:18,rf:10,gm:16,ad:8,er:12,ab:12,tm:6'],
+[/^Smith Machine Squat$/,'vl:22,vm:22,rf:12,gm:20,ad:10,hb:4,hs:4,er:6'],[/^Goblet Squat$/,'vl:20,vm:20,rf:10,gm:20,ad:10,er:8,ab:12'],
+[/^Hack Squat$/,'vl:24,vm:26,rf:14,gm:18,ad:10,hb:4,hs:4'],[/^Leg Press$/,'vl:22,vm:22,rf:12,gm:24,ad:12,hb:4,hs:4'],
+[/^Single-Leg Press$/,'vl:20,vm:20,rf:12,gm:22,ad:10,gd:8,hb:4,hs:4'],[/^Leg Extension$/,'rf:40,vl:30,vm:30'],
+[/^(Walking Lunge|Reverse Lunge|Smith Split Squat|Step-Up)$/,'vl:16,vm:16,rf:10,gm:28,gd:10,ad:8,hb:6,hs:6'],
+[/^Bulgarian Split Squat$/,'vl:18,vm:18,rf:12,gm:26,gd:8,ad:8,hb:5,hs:5'],[/^Bodyweight Squat$/,'vl:20,vm:20,rf:10,gm:24,ad:10,hb:4,hs:4,ab:8'],
+[/^Banded Squat$/,'vl:18,vm:18,rf:10,gm:24,gd:10,ad:8,hb:4,hs:4,ab:4'],[/^Pause Squat$/,'gm:22,vl:15,vm:15,rf:8,ad:10,hb:4,hs:4,er:12,ab:10'],
+[/^Box Squat$/,'gm:26,hb:6,hs:6,er:12,vl:12,vm:12,rf:6,ad:10,ab:10'],[/^Sissy Squat$/,'rf:40,vl:24,vm:28,ab:8'],
+[/^Romanian Deadlift$/,'hb:26,hs:24,gm:22,er:16,ad:4,ff:8'],[/^DB Romanian Deadlift$/,'hb:26,hs:24,gm:22,er:14,ad:4,ff:6,ab:4'],
+[/^Stiff-Leg Deadlift$/,'hb:28,hs:26,gm:20,er:16,ad:4,ff:6'],[/^Good Morning$/,'er:28,hb:22,hs:20,gm:22,ab:8'],
+[/^Single-Leg RDL$/,'hb:24,hs:22,gm:22,gd:14,er:10,ab:8'],
+[/^(Lying Leg Curl|Seated Leg Curl|Standing Leg Curl|Cable Leg Curl|Band Leg Curl)$/,'hb:46,hs:44,gc:10'],
+[/^Slider Leg Curl$/,'hb:38,hs:36,gm:14,gc:6,ab:6'],[/^Nordic Curl$/,'hb:42,hs:42,gc:8,gm:8'],[/^Glute-Ham Raise$/,'hb:30,hs:28,gm:22,er:14,gc:6'],
+[/^(Barbell Hip Thrust|Machine Hip Thrust|DB Hip Thrust|Glute Bridge)$/,'gm:60,gd:8,hb:10,hs:8,vl:5,vm:5,ad:4'],
+[/^Single-Leg Hip Thrust$/,'gm:56,gd:14,hb:10,hs:8,vl:4,vm:4,ab:4'],[/^Banded Glute Bridge$/,'gm:54,gd:16,hb:10,hs:8,ad:4,vl:4,vm:4'],
+[/^Cable Pull-Through$/,'gm:40,hb:20,hs:18,er:10,ab:6,gd:6'],[/^Reverse Hyperextension$/,'gm:42,hb:16,hs:12,er:26,gd:4'],
+[/^Cable Kickback$/,'gm:64,gd:12,hb:12,hs:8,er:4'],[/^Donkey Kick$/,'gm:58,gd:14,hb:10,hs:8,er:6,ab:4'],
+[/^Hip Abduction Machine$/,'gd:56,gm:32,vl:6,ob:6'],[/^Banded Lateral Walk$/,'gd:52,gm:28,vl:6,vm:4,ob:10'],[/^Curtsy Lunge$/,'gm:30,gd:20,vl:14,vm:14,ad:12,hb:5,hs:5'],
+[/^(Standing Calf Raise|Leg Press Calf Raise|Single-Leg DB Calf Raise|Smith Calf Raise|Bodyweight Calf Raise|Donkey Calf Raise|Banded Calf Raise)$/,'gc:62,so:34,ti:4'],
+[/^Seated Calf Raise$/,'so:70,gc:24,ti:6'],[/^Tibialis Raise$/,'ti:85,gc:5,so:10'],
+[/^Crunch$/,'ab:62,abl:22,ob:16'],[/^(Cable Crunch|Machine Crunch)$/,'ab:60,abl:24,ob:16'],[/^Reverse Crunch$/,'abl:56,ab:28,ob:16'],
+[/^Sit-Up$/,'ab:46,abl:20,ob:14,rf:20'],[/^Decline Sit-Up$/,'ab:42,abl:18,ob:14,rf:26'],[/^V-Up$/,'ab:36,abl:36,ob:12,rf:16'],
+[/^(Lying Leg Raise|Hanging Leg Raise)$/,'abl:44,ab:20,rf:28,ob:8'],[/^Hanging Knee Raise$/,'abl:50,ab:22,rf:18,ob:10'],
+[/^Plank$/,'ab:34,abl:22,ob:20,er:12,sr:6,sf:6'],[/^Side Plank$/,'ob:52,gd:16,ab:10,er:12,sl:10'],[/^Ab Wheel Rollout$/,'ab:34,abl:24,ob:12,la:14,sr:6,er:10'],
+[/^Russian Twist$/,'ob:52,ab:28,abl:12,rf:8'],[/^Bicycle Crunch$/,'ab:36,abl:22,ob:34,rf:8'],[/^Cable Woodchop$/,'ob:50,ab:26,abl:8,gd:6,sl:10'],
+[/^Pallof Press$/,'ob:44,ab:28,abl:10,er:10,sl:8'],[/^Dead Bug$/,'abl:40,ab:36,ob:16,rf:8'],[/^Bird Dog$/,'er:36,gm:20,ab:20,rd:8,ob:8,tm:8'],
+[/^Hollow Hold$/,'ab:44,abl:40,ob:8,rf:8'],[/^Mountain Climber$/,'ab:28,abl:24,ob:12,rf:14,sf:12,sr:10'],
+[/^Dumbbell Side Bend$/,'ob:62,er:14,ab:12,gd:12'],[/^Suitcase Carry$/,'ob:36,gd:12,tu:16,ff:20,er:16']];
+function normD(o){const k=Object.keys(o),t=k.reduce((a,x)=>a+o[x],0),r={};let s=0;const f=k.map(x=>{const v=o[x]/t*100;r[x]=Math.floor(v);s+=r[x];return[x,v-r[x]]}).sort((a,b)=>b[1]-a[1]);for(let i=0;i<100-s;i++)r[f[i%f.length][0]]++;return r}
+EXS.forEach(e=>{const r=DR.find(x=>x[0].test(e.en));let o={};if(r)r[1].split(',').forEach(p=>{const[a,b]=p.split(':');o[a]=+b});else{const own=SUB.filter(x=>x[1]===e.pm);own.forEach(x=>o[x[0]]=70/own.length);const sc=e.sec.flatMap(m=>SUB.filter(x=>x[1]===m));sc.forEach(x=>o[x[0]]=(o[x[0]]||0)+30/(sc.length||1))}e.exact=!!r;e.dist=normD(o)});
+const shortN=id=>PART[id].name.replace(/\s*\(.*\)/,'');
+function zoneOf(e){const a=Object.entries(e.dist).filter(([k])=>PART[k].parent===e.pm).sort((x,y)=>y[1]-x[1])[0];return a?shortN(a[0])+' '+fa(a[1])+'٪':M[e.pm]}
+function ring(e,s=40,big=0){let acc=0;const a=Object.entries(e.dist).sort((x,y)=>y[1]-x[1]),w=big?6:7;return `<svg viewBox="0 0 42 42" width="${s}" height="${s}" style="flex-shrink:0"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#303640" stroke-width="${w}"/>${a.map(([k,v])=>{const c=`<circle cx="21" cy="21" r="15.9155" fill="none" stroke="${PCOL[k]}" stroke-width="${w}" stroke-dasharray="${v} ${100-v}" stroke-dashoffset="${25-acc}" transform="rotate(0 21 21)"/>`;acc+=v;return c}).join('')}${big?`<text x="21" y="23.4" text-anchor="middle" font-size="7" fill="#edf0f4" font-weight="700">${fa(a[0][1])}٪</text>`:''}</svg>`}
+function distHTML(e){const a=Object.entries(e.dist).sort((x,y)=>y[1]-x[1]),g={};a.forEach(([k,v])=>{const p=PART[k].parent;g[p]=(g[p]||0)+v});
+ return `<div class="row" style="gap:14px;align-items:center;margin-bottom:8px">${ring(e,118,1)}<div class="grow">${Object.entries(g).sort((x,y)=>y[1]-x[1]).map(([p,v])=>`<span class="tag" style="border-color:${HUE[p]!=null?'hsl('+HUE[p]+',70%,55%)':'#555'}">${M[p]} ${fa(v)}٪</span>`).join('')}</div></div>${a.map(([k,v])=>`<div class="row sm" style="margin:6px 0;gap:8px"><i style="width:10px;height:10px;border-radius:3px;background:${PCOL[k]};flex-shrink:0"></i><span class="grow">${esc(PART[k].name)}${PART[k].parent===e.pm?'':' <span class="mut">('+M[PART[k].parent]+')</span>'}</span><div class="bar" style="width:70px"><i style="width:${v}%;background:${PCOL[k]}"></i></div><strong style="width:38px;text-align:left">${fa(v)}٪</strong></div>`).join('')}<div class="mut sm">این درصدها برآورد تقریبی بر پایهٔ روندهای عمومی بیومکانیک و EMG است، نه اندازه‌گیری شخصی؛ با زاویه، دامنه، گریپ و ساختار بدن تغییر می‌کند.</div>`}
+
+init();
+</script>
+</body>
+</html>
